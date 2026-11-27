@@ -56,13 +56,13 @@ export function TravelSearch({
 }) {
   const t = ui[lang];
   const TABS: { key: TabKey; label: string; icon: typeof Palmtree }[] = [
-    { key: "holidays", label: t.navHolidays, icon: Palmtree },
     { key: "flights", label: t.serviceFlightsTitle, icon: Plane },
+    { key: "holidays", label: t.navHolidays, icon: Palmtree },
     { key: "hotels", label: t.serviceHotelsTitle, icon: Hotel },
     { key: "visa", label: t.navVisa, icon: FileCheck2 },
     { key: "hajj", label: t.navHajj, icon: Landmark },
   ];
-  const [tab, setTab] = useState<TabKey>("holidays");
+  const [tab, setTab] = useState<TabKey>("flights");
 
   const [holidayDestination, setHolidayDestination] = useState("");
   const [holidayMonth, setHolidayMonth] = useState("");
