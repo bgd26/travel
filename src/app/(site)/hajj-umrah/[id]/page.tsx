@@ -38,7 +38,7 @@ export default async function HajjPackageDetailPage({ params }: { params: Promis
   const Icon = pkg.kind === "hajj" ? Landmark : pkg.kind === "ramadan_umrah" ? Moon : Plane;
   const included = [
     "Return economy flights from Dhaka",
-    "Visa processing and pilgrimage permits",
+    "Visa processing and Hajj & Umrah permits",
     "Hotel accommodation in Makkah and Madinah",
     "Daily meals as per programme",
     "Air-conditioned transport between cities",
