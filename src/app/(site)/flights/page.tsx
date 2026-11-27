@@ -73,7 +73,7 @@ const FAQS = [
   },
   {
     question: "Do you support group bookings?",
-    answer: "Yes. We handle family groups, pilgrimage groups and corporate travel, including seat holds and consolidated invoicing.",
+    answer: "Yes. We handle family groups, Hajj & Umrah groups and corporate travel, including seat holds and consolidated invoicing.",
   },
   {
     question: "What happens if the airline changes the schedule?",
