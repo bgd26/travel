@@ -16,8 +16,8 @@ import type {
 
 export const DEFAULT_HOMEPAGE: HomepageContent = {
   eyebrow: "One travel desk in Feni, Bangladesh",
-  headline: "Holidays, Flight, Hajj and Umrah — planned properly,",
-  highlight: "priced in taka.",
+  headline: "Holidays, Flights, Hajj & Umrah —",
+  highlight: "one desk, total care.",
   subtitle:
     "One travel desk in Feni for holiday packages, flight fares, hotel stays, visa files and Hajj & Umrah. Tell us the trip — a specialist confirms availability and sends a written quote before you pay anything.",
   primaryLabel: "Explore holidays",
@@ -28,8 +28,8 @@ export const DEFAULT_HOMEPAGE: HomepageContent = {
   gallerySubtitle:
     "A look at the destinations we plan most often — ask the travel desk for recent traveller photos from any itinerary.",
   eyebrowBn: "বাংলাদেশের ফেনীতে একটি ট্রাভেল ডেস্ক",
-  headlineBn: "হলিডে, ফ্লাইট, হজ্জ ও ওমরাহ — যত্নে সাজানো,",
-  highlightBn: "সব দাম টাকায়।",
+  headlineBn: "হলিডে, ফ্লাইট, হজ্জ ও ওমরাহ —",
+  highlightBn: "এক ডেস্কেই সব যত্ন।",
   subtitleBn:
     "হলিডে প্যাকেজ, ফ্লাইটের ভাড়া, হোটেল বুকিং, ভিসা ফাইল আর হজ্জ ও ওমরাহর জন্য ফেনীর একটি ট্রাভেল ডেস্ক। আপনার ভ্রমণের কথা বলুন — একজন বিশেষজ্ঞ খালি সিট নিশ্চিত করে, কিছু পরিশোধের আগেই লিখিত কোট পাঠাবেন।",
   primaryLabelBn: "হলিডে দেখুন",
