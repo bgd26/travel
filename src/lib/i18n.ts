@@ -131,13 +131,13 @@ const en = {
   kindRamadanUmrah: "Ramadan Umrah",
   kindUmrah: "Umrah",
   kindHajj: "Hajj",
-  hajjHeading: "A pilgrimage planned with care, from paperwork to return",
+  hajjHeading: "Hajj & Umrah planned with care, from paperwork to return",
   hajjSubtext:
     "Group leaders, document readiness and clear payment milestones. Prices below are per pilgrim; 2027 groups — dates confirmed on enquiry.",
   hajjSubtext2:
-    "The pilgrimage desk stays with your family for the whole journey — documents, payments and group travel handled in one file.",
+    "The Hajj & Umrah desk stays with your family for the whole journey — documents, payments and group travel handled in one file.",
   durationOnEnquiry: "Duration on enquiry",
-  milestonesHeading: "How pilgrimage payments work — 30 / 40 / 30",
+  milestonesHeading: "How Hajj & Umrah payments work — 30 / 40 / 30",
   milestone1:
     "Deposit to confirm your seat once availability is verified and quoted in writing.",
   milestone2: "Second milestone while your documents, visa and group file are processed.",
@@ -262,7 +262,7 @@ const en = {
     },
     {
       q: "How quickly will I hear back?",
-      a: "Most enquiries receive a first response within one business day. Visa and pilgrimage files may need a short call to scope documents.",
+      a: "Most enquiries receive a first response within one business day. Visa and Hajj & Umrah files may need a short call to scope documents.",
     },
     {
       q: "Can you work with a fixed budget?",
@@ -300,17 +300,17 @@ const en = {
   destinations: "Destinations",
   makkahMadinah: "Makkah & Madinah",
   makkah: "Makkah",
-  pilgrimagePackages: "Pilgrimage packages",
+  pilgrimagePackages: "Hajj & Umrah packages",
   pilgrimageSubtext:
-    "Occupancy and pricing shown live from the pilgrimage desk. Departure dates are confirmed on enquiry — we never print a date we cannot stand behind.",
+    "Occupancy and pricing shown live from the Hajj & Umrah desk. Departure dates are confirmed on enquiry — we never print a date we cannot stand behind.",
   allFilter: "All",
   departureConfirmed: "Departure date confirmed on enquiry · {count} seat package",
   bookedOf: "{booked} of {capacity} booked",
   soldOut: "Sold out",
   percentFull: "{percent}% full",
   hajjEmptyTitle: "No packages match your search",
-  hajjEmptyText: "Speak to the pilgrimage desk for a tailored family or group package.",
-  askPilgrimageDesk: "Ask the pilgrimage desk",
+  hajjEmptyText: "Speak to the Hajj & Umrah desk for a tailored family or group package.",
+  askPilgrimageDesk: "Ask the Hajj & Umrah desk",
   hajjFeature1Title: "Group leader",
   hajjFeature1Text: "An experienced guide travels with every group.",
   hajjFeature2Title: "Document readiness",
