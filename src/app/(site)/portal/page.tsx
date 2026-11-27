@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 const BENEFITS = [
-  { icon: Ticket, title: "Your bookings", text: "See upcoming departures, hotel stays, visa files and pilgrimage groups." },
+  { icon: Ticket, title: "Your bookings", text: "See upcoming departures, hotel stays, visa files and Hajj & Umrah groups." },
   { icon: FileText, title: "Travel documents", text: "Download itineraries, vouchers and confirmed documents when they're ready." },
   { icon: ReceiptText, title: "Invoices & payments", text: "Review invoices, deposit milestones and outstanding balances." },
   { icon: UserRound, title: "Traveller profiles", text: "Keep passport and contact details up to date for every traveller." },
