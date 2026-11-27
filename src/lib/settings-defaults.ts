@@ -16,7 +16,7 @@ import type {
 
 export const DEFAULT_HOMEPAGE: HomepageContent = {
   eyebrow: "One travel desk in Feni, Bangladesh",
-  headline: "Holidays, flights and pilgrimages — planned properly,",
+  headline: "Holidays, flights, Hajj and Umrah — planned properly,",
   highlight: "priced in taka.",
   subtitle:
     "One travel desk in Feni for holiday packages, flight fares, hotel stays, visa files and Hajj & Umrah. Tell us the trip — a specialist confirms availability and sends a written quote before you pay anything.",
@@ -28,7 +28,7 @@ export const DEFAULT_HOMEPAGE: HomepageContent = {
   gallerySubtitle:
     "A look at the destinations we plan most often — ask the travel desk for recent traveller photos from any itinerary.",
   eyebrowBn: "বাংলাদেশের ফেনীতে একটি ট্রাভেল ডেস্ক",
-  headlineBn: "হলিডে, ফ্লাইট আর তীর্থযাত্রা — যত্নে সাজানো,",
+  headlineBn: "হলিডে, ফ্লাইট, হজ ও ওমরাহ — যত্নে সাজানো,",
   highlightBn: "সব দাম টাকায়।",
   subtitleBn:
     "হলিডে প্যাকেজ, ফ্লাইটের ভাড়া, হোটেল বুকিং, ভিসা ফাইল আর হজ ও ওমরাহর জন্য ফেনীর একটি ট্রাভেল ডেস্ক। আপনার ভ্রমণের কথা বলুন — একজন বিশেষজ্ঞ খালি সিট নিশ্চিত করে, কিছু পরিশোধের আগেই লিখিত কোট পাঠাবেন।",
@@ -91,7 +91,7 @@ export const DEFAULT_APPEARANCE: SiteAppearance = {
   },
   sections: DEFAULT_SECTIONS,
   seo: {
-    title: "3M Tours & Travels — Holidays, flights, hotels and pilgrimage",
+    title: "3M Tours & Travels — Holidays, flights, hotels, Hajj and Umrah",
     description:
       "Search holidays, flights, hotel stays, visa services and Hajj & Umrah packages from 3M Tours & Travels. Transparent BDT pricing, confirmed by a real Feni travel desk.",
     ogImageUrl: "/media/hero-maldives-bungalows.jpg",
