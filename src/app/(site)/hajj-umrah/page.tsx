@@ -77,7 +77,7 @@ export default async function HajjUmrahPage({
                     defaultValue={params.q ?? ""}
                     placeholder={t.searchHajjPlaceholder}
                     className="h-10 w-full rounded-xl border border-white/15 bg-white/10 pl-10 pr-3 text-[12.5px] text-white outline-none transition placeholder:text-emerald-100/50 focus:border-white/30 focus:bg-white/15"
-                    aria-label="Search pilgrimage packages"
+                    aria-label="Search Hajj & Umrah packages"
                   />
                 </div>
                 <select name="kind" defaultValue={params.kind ?? ""} className="h-10 rounded-xl border border-white/15 bg-white/10 px-3 text-[12px] text-white outline-none focus:border-white/30" aria-label="Filter by package type">
