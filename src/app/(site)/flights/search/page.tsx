@@ -183,7 +183,7 @@ export default async function FlightSearchPage({ searchParams }: { searchParams:
                 Choose <span className="font-semibold text-ink">one-way</span> for a single flight,{" "}
                 <span className="font-semibold text-ink">round trip</span> to add the return date, or{" "}
                 <span className="font-semibold text-ink">multi-city</span> to join up to three flights. We cover short-haul Gulf and
-                Asian routes, pilgrimage flights, and long-haul connections to Europe, North America and Australia.
+                Asian routes, Hajj & Umrah flights, and long-haul connections to Europe, North America and Australia.
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {POPULAR_ROUTES.map((route) => {
