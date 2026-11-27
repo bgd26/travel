@@ -10,7 +10,7 @@ import { formatMoney } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Plan with AI",
   description:
-    "Describe the trip you want and 3M Tours & Travels pairs it with real holidays, flights, hotels, visa and pilgrimage options — reviewed by a human specialist.",
+    "Describe the trip you want and 3M Tours & Travels pairs it with real holidays, flights, hotels, visa and Hajj & Umrah options — reviewed by a human specialist.",
 };
 
 const STEPS = [
@@ -104,7 +104,7 @@ export default async function PlanPage() {
             },
             {
               title: "Or browse on your own",
-              text: "Prefer to look first? Every holiday, hotel, visa and pilgrimage package is public — no account needed.",
+              text: "Prefer to look first? Every holiday, hotel, visa and Hajj & Umrah package is public — no account needed.",
               icon: Compass,
             },
           ].map(({ title, text, icon: Icon }) => (
