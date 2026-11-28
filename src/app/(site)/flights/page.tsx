@@ -23,66 +23,66 @@ import { pageAccentStyle, pageContent } from "@/lib/site-pages";
 export const metadata: Metadata = {
   title: "Flights",
   description:
-    "Flight quotes, routing advice and ticketing support from 3M Tours & Travels. Economy, business, group and multi-city itineraries handled by a real travel desk.",
+    "Flight quotes, routing advice and ticketing support from BGD26 Tours & Travels. Economy, business, group and multi-city itineraries handled by a real travel desk.",
 };
 
 const SERVICES = [
   {
-    title: "Fare quotes & routing",
-    text: "Tell us the route and dates. We compare realistic connections, baggage allowances and total journey time — not just the lowest headline fare.",
+    title: "ভাড়ার কোট ও রুটের পরামর্শ",
+    text: "রুট আর তারিখ বলুন। শুধু সবচেয়ে কম ভাড়া নয় — বাস্তবসম্মত সংযোগ, ব্যাগেজ সুবিধা আর মোট যাত্রার সময় মিলিয়ে দেখি।",
     icon: Plane,
   },
   {
-    title: "Multi-city & open-jaw",
-    text: "Complex itineraries across several airlines, built so every connection and baggage rule is clear before you pay.",
+    title: "মাল্টি-সিটি ও জটিল রুট",
+    text: "একাধিক এয়ারলাইনের জটিল ভ্রমণসূচি — টাকা দেওয়ার আগেই প্রতিটি সংযোগ আর ব্যাগেজের নিয়ম স্পষ্ট করে দেওয়া হয়।",
     icon: Route,
   },
   {
-    title: "Group & corporate travel",
-    text: "Seats held for families, tour groups and company travel, with consolidated invoicing and named passenger lists.",
+    title: "গ্রুপ ও কর্পোরেট ভ্রমণ",
+    text: "পরিবার, ট্যুর গ্রুপ আর কোম্পানির ভ্রমণের জন্য সিট ধরে রাখা, একসঙ্গে ইনভয়েস আর যাত্রীদের নামের তালিকা।",
     icon: Users,
   },
   {
-    title: "Reissues & refunds",
-    text: "Date changes, name corrections and refund applications tracked by the same team that issued the ticket.",
+    title: "তারিখ বদল ও রিফান্ড",
+    text: "তারিখ বদল, নাম সংশোধন আর রিফান্ডের আবেদন — টিকিট কেটে দেওয়া একই টিমই খোঁজ রাখে।",
     icon: Ticket,
   },
   {
-    title: "Disruption support",
-    text: "If a schedule changes or a connection is missed, we help with rebooking options and airline follow-up.",
+    title: "বিঘ্ন ঘটলে সহায়তা",
+    text: "সময়সূচি বদলালে বা সংযোগ ফ্লাইট ছুটে গেলে, আবার বুকিংয়ের বিকল্প আর এয়ারলাইনের সঙ্গে যোগাযোগে সাহায্য করি।",
     icon: Headphones,
   },
   {
-    title: "Visa-aware planning",
-    text: "Transit rules, arrival cards and connection requirements checked alongside your visa file when both are booked with us.",
+    title: "ভিসার সঙ্গে মিলিয়ে পরিকল্পনা",
+    text: "দুটোই আমাদের কাছে বুক করা হলে, ভিসার ফাইলের পাশাপাশি ট্রানজিটের নিয়ম, আগমন কার্ড আর সংযোগের শর্তও যাচাই করা হয়।",
     icon: ShieldCheck,
   },
 ];
 
 const STEPS = [
-  { title: "Share the route", text: "Send origin, destination, dates, travellers and any flexibility. A one-way quote needs only the basics." },
-  { title: "Review clear options", text: "We send two or three realistic itineraries with fare rules, baggage and total price in BDT." },
-  { title: "Approve and ticket", text: "Confirm your choice, pay by your preferred method and receive the e-ticket and invoice together." },
-  { title: "Travel with backup", text: "Keep our desk number handy. Schedule changes and disruptions are handled by the team that booked you." },
+  { title: "রুটটি জানান", text: "কোথা থেকে, কোথায়, তারিখ, যাত্রী আর তারিখে ছাড় দেওয়ার সুযোগ আছে কি না — পাঠিয়ে দিন। একমুখী কোটের জন্য মূল তথ্যগুলোই যথেষ্ট।" },
+  { title: "স্পষ্ট বিকল্প দেখুন", text: "ভাড়ার নিয়ম, ব্যাগেজ আর টাকায় মোট দামসহ দুই-তিনটি বাস্তবসম্মত ভ্রমণসূচি পাঠাই।" },
+  { title: "অনুমোদন দিন, টিকিট নিন", text: "পছন্দ নিশ্চিত করুন, আপনার সুবিধামতো মাধ্যমে পেমেন্ট করুন — ই-টিকিট আর ইনভয়েস একসঙ্গে পেয়ে যাবেন।" },
+  { title: "নিশ্চিন্তে ভ্রমণ করুন", text: "আমাদের ডেস্কের নম্বর হাতের কাছে রাখুন। সময়সূচি বদল বা বিঘ্ন ঘটলে বুকিং করা টিমই সামলাবে।" },
 ];
 
 const FAQS = [
   {
-    question: "Can I book only a flight without a tour or visa?",
-    answer: "Yes. Flight-only bookings are welcome. We quote the fare, explain the rules and issue the ticket once you approve.",
+    question: "ট্যুর বা ভিসা ছাড়া শুধু ফ্লাইট বুক করা যাবে?",
+    answer: "হ্যাঁ, যাবে। শুধু ফ্লাইটের বুকিংও স্বাগতম। ভাড়া জানাই, নিয়ম বুঝিয়ে দিই, আপনি অনুমোদন দিলেই টিকিট কেটে দিই।",
   },
   {
-    question: "Do you support group bookings?",
-    answer: "Yes. We handle family groups, Hajj & Umrah groups and corporate travel, including seat holds and consolidated invoicing.",
+    question: "গ্রুপ বুকিং করা যায়?",
+    answer: "হ্যাঁ। পরিবারের গ্রুপ, হজ্জ ও ওমরাহর গ্রুপ আর কর্পোরেট ভ্রমণ — সিট ধরে রাখা আর একসঙ্গে ইনভয়েসসহ সব সামলাই।",
   },
   {
-    question: "What happens if the airline changes the schedule?",
-    answer: "We monitor the booking and contact you with the new timing and rebooking options. Airline policies determine any fare difference.",
+    question: "এয়ারলাইন সময়সূচি বদলালে কী হবে?",
+    answer: "আমরা বুকিংয়ের খোঁজ রাখি এবং নতুন সময় ও আবার বুকিংয়ের বিকল্প জানিয়ে দিই। ভাড়ার পার্থক্য থাকলে তা এয়ারলাইনের নীতিমালা অনুযায়ী হয়।",
   },
   {
-    question: "Are the fares shown in the search live prices?",
+    question: "সার্চে দেখানো ভাড়া কি লাইভ দাম?",
     answer:
-      "No. The search shows an indicative band built from the route, cabin and trip type so you can plan. Fares move constantly, so the desk confirms the current price, taxes and rules before you commit — the quote you approve is the amount you pay.",
+      "না। সার্চে রুট, কেবিন আর ভ্রমণের ধরন অনুযায়ী একটি আনুমানিক ধারণা দেওয়া হয়, যাতে আপনি পরিকল্পনা করতে পারেন। ভাড়া প্রতিনিয়ত বদলায়, তাই সিদ্ধান্তের আগে ডেস্ক বর্তমান দাম, ট্যাক্স আর নিয়ম নিশ্চিত করে — আপনি যে কোট অনুমোদন করবেন, ঠিক ততটাই পরিশোধ করবেন।",
   },
 ];
 
@@ -102,9 +102,9 @@ export default async function FlightsPage() {
         <div className="pointer-events-none absolute -bottom-32 left-1/3 h-96 w-96 rounded-full bg-cyan-300/20 blur-3xl" />
         <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <nav className="flex items-center gap-1.5 text-[10.5px] text-white/60" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-white">Home</Link>
+            <Link href="/" className="hover:text-white">হোম</Link>
             <span>/</span>
-            <span className="text-white/90">Flights</span>
+            <span className="text-white/90">ফ্লাইট</span>
           </nav>
           <div className="mt-4 grid gap-8 lg:grid-cols-[1.3fr_0.7fr] lg:items-end">
             <div>
@@ -117,33 +117,33 @@ export default async function FlightsPage() {
               </p>
               <div className="mt-5 flex flex-wrap gap-2">
                 <Link href="#flight-search" className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2.5 text-[12px] font-semibold text-slate-900 shadow-sm transition hover:bg-white/90">
-                  Search flights <Search className="h-3.5 w-3.5" />
+                  ফ্লাইট খুঁজুন <Search className="h-3.5 w-3.5" />
                 </Link>
                 <Link href="#flight-enquiry" className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-4 py-2.5 text-[12px] font-semibold text-white backdrop-blur transition hover:bg-white/20">
-                  Request a fare quote <ArrowRight className="h-3.5 w-3.5" />
+                  ভাড়ার কোট চান <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
             </div>
             <div className="grid grid-cols-2 gap-2">
               <div className="rounded-xl border border-white/15 bg-white/10 px-3.5 py-3 backdrop-blur">
                 <CalendarClock className="h-4 w-4 text-sky-200" />
-                <p className="mt-1.5 text-[9.5px] uppercase tracking-wide text-white/60">Quote turnaround</p>
-                <p className="text-[15px] font-bold text-white">Same business day</p>
+                <p className="mt-1.5 text-[9.5px] uppercase tracking-wide text-white/60">কোটের সময়</p>
+                <p className="text-[15px] font-bold text-white">একই কর্মদিবসে</p>
               </div>
               <div className="rounded-xl border border-white/15 bg-white/10 px-3.5 py-3 backdrop-blur">
                 <BadgeCheck className="h-4 w-4 text-emerald-200" />
-                <p className="mt-1.5 text-[9.5px] uppercase tracking-wide text-white/60">Fare rules</p>
-                <p className="text-[15px] font-bold text-white">Explained upfront</p>
+                <p className="mt-1.5 text-[9.5px] uppercase tracking-wide text-white/60">ভাড়ার নিয়ম</p>
+                <p className="text-[15px] font-bold text-white">আগেই বুঝিয়ে দেওয়া হয়</p>
               </div>
               <div className="rounded-xl border border-white/15 bg-white/10 px-3.5 py-3 backdrop-blur">
                 <Headphones className="h-4 w-4 text-violet-200" />
-                <p className="mt-1.5 text-[9.5px] uppercase tracking-wide text-white/60">Support</p>
-                <p className="text-[15px] font-bold text-white">Named specialist</p>
+                <p className="mt-1.5 text-[9.5px] uppercase tracking-wide text-white/60">সহায়তা</p>
+                <p className="text-[15px] font-bold text-white">নির্দিষ্ট বিশেষজ্ঞ</p>
               </div>
               <div className="rounded-xl border border-white/15 bg-white/10 px-3.5 py-3 backdrop-blur">
                 <ShieldCheck className="h-4 w-4 text-white" />
-                <p className="mt-1.5 text-[9.5px] uppercase tracking-wide text-white/60">Ticketing</p>
-                <p className="text-[15px] font-bold text-white">Invoice included</p>
+                <p className="mt-1.5 text-[9.5px] uppercase tracking-wide text-white/60">টিকিটিং</p>
+                <p className="text-[15px] font-bold text-white">ইনভয়েসসহ</p>
               </div>
             </div>
           </div>
@@ -152,19 +152,19 @@ export default async function FlightsPage() {
         <div id="flight-search" className="relative mx-auto max-w-7xl scroll-mt-20 px-4 pb-9 sm:px-6 lg:px-8">
           <FlightSearchForm />
           <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10.5px] text-white/60">
-            <span>Open to everyone — no login needed.</span>
+            <span>সবার জন্য খোলা — লগইন লাগবে না।</span>
             <span className="hidden sm:inline">·</span>
-            <span>Indicative fares only; the desk confirms live prices before ticketing.</span>
+            <span>ভাড়া আনুমানিক মাত্র; টিকিট কাটার আগে ডেস্ক লাইভ দাম নিশ্চিত করে।</span>
           </p>
         </div>
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-primary">One travel desk</p>
-          <h2 className="mt-1.5 text-[26px] font-bold tracking-tight text-ink">What our flight desk handles</h2>
+          <p className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-primary">একটাই ভ্রমণ ডেস্ক</p>
+          <h2 className="mt-1.5 text-[26px] font-bold tracking-tight text-ink">আমাদের ফ্লাইট ডেস্ক যা যা সামলায়</h2>
           <p className="mt-1.5 text-[12.5px] leading-6 text-slate-500">
-            From a simple Dhaka–Dubai return to a multi-city group itinerary, every booking is checked by a person before it is issued.
+            সাধারণ ঢাকা–দুবাই যাওয়া-আসা থেকে মাল্টি-সিটি গ্রুপ ভ্রমণ — প্রতিটি বুকিং ইস্যুর আগে একজন মানুষ যাচাই করেন।
           </p>
         </div>
         <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -184,18 +184,16 @@ export default async function FlightsPage() {
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
             <div>
-              <p className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-primary">How it works</p>
-              <h2 className="mt-1.5 text-[26px] font-bold tracking-tight text-ink">Four steps from route to ticket</h2>
+              <p className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-primary">কীভাবে কাজ করে</p>
+              <h2 className="mt-1.5 text-[26px] font-bold tracking-tight text-ink">রুট থেকে টিকিট — চার ধাপে</h2>
               <p className="mt-2 max-w-md text-[12.5px] leading-6 text-slate-500">
-                We do not take payment until you have seen the itinerary, the fare rules and the final amount. If it does not fit, we
-                look again.
+                ভ্রমণসূচি, ভাড়ার নিয়ম আর চূড়ান্ত পরিমাণ না দেখা পর্যন্ত আমরা পেমেন্ট নিই না। পছন্দ না হলে আবার খুঁজি।
               </p>
               <div className="mt-5 rounded-2xl border border-slate-200 bg-white p-4 text-[11.5px] leading-5 text-slate-600">
                 <p className="flex items-start gap-2">
                   <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
                   <span>
-                    Booking a tour, hotel or visa with us too? Tell us in the enquiry and we will align the flight times with the rest
-                    of your itinerary.
+                    আমাদের কাছে ট্যুর, হোটেল বা ভিসাও বুক করছেন? জিজ্ঞাসায় জানিয়ে দিন — ফ্লাইটের সময় বাকি ভ্রমণসূচির সঙ্গে মিলিয়ে দেব।
                   </span>
                 </p>
               </div>
@@ -217,18 +215,17 @@ export default async function FlightsPage() {
 
       <section id="flight-enquiry" className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 lg:grid-cols-[1fr_0.85fr] lg:px-8">
         <div>
-          <p className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-primary">Fare quote</p>
-          <h2 className="mt-1.5 text-[26px] font-bold tracking-tight text-ink">Tell us where you are flying</h2>
+          <p className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-primary">ভাড়ার কোট</p>
+          <h2 className="mt-1.5 text-[26px] font-bold tracking-tight text-ink">কোথায় উড়ছেন, আমাদের বলুন</h2>
           <p className="mt-1.5 max-w-xl text-[12.5px] leading-6 text-slate-500">
-            Include the route, travel dates, number of travellers and any flexibility. A specialist replies with realistic options and
-            the full fare conditions.
+            রুট, ভ্রমণের তারিখ, যাত্রীর সংখ্যা আর তারিখে ছাড়ের সুযোগ থাকলে তা জানান। একজন বিশেষজ্ঞ বাস্তবসম্মত বিকল্প আর ভাড়ার পূর্ণ শর্তসহ উত্তর দেবেন।
           </p>
 
           <div className="mt-5 space-y-3">
             {[
-              "No payment until you approve the itinerary and fare.",
-              "Baggage, transit and change rules explained before ticketing.",
-              "Quotes in BDT with the airline and routing named clearly.",
+              "ভ্রমণসূচি আর ভাড়া অনুমোদন না করা পর্যন্ত কোনো পেমেন্ট নয়।",
+              "টিকিট কাটার আগেই ব্যাগেজ, ট্রানজিট আর বদলের নিয়ম বুঝিয়ে দেওয়া হয়।",
+              "টাকায় কোট, এয়ারলাইন আর রুটের নাম স্পষ্টভাবে উল্লেখ থাকে।",
             ].map((item) => (
               <p key={item} className="flex items-start gap-2 text-[12px] leading-5 text-slate-600">
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" /> {item}
@@ -237,16 +234,16 @@ export default async function FlightsPage() {
           </div>
 
           <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-[11.5px] leading-5 text-slate-600">
-            <p className="font-semibold text-ink">Prefer to talk?</p>
+            <p className="font-semibold text-ink">কথা বলতে চান?</p>
             <p className="mt-1">
               Call <a href={`tel:${settings.phone.replace(/\s+/g, "")}`} className="font-medium text-primary hover:underline">{settings.phone}</a>{" "}
-              or email <a href={`mailto:${settings.email}`} className="font-medium text-primary hover:underline">{settings.email}</a>. Office hours
-              are Saturday–Thursday, 9:00 am – 7:00 pm.
+              অথবা ইমেইল <a href={`mailto:${settings.email}`} className="font-medium text-primary hover:underline">{settings.email}</a>। অফিস সময়
+              শনিবার–বৃহস্পতিবার, সকাল ৯টা – সন্ধ্যা ৭টা।
             </p>
           </div>
 
           <div className="mt-8 space-y-3">
-            <h3 className="text-[15px] font-semibold text-ink">Flight questions</h3>
+            <h3 className="text-[15px] font-semibold text-ink">ফ্লাইট নিয়ে সাধারণ প্রশ্ন</h3>
             {FAQS.map((faq) => (
               <details key={faq.question} className="group rounded-2xl border border-slate-200 bg-white p-4">
                 <summary className="cursor-pointer list-none text-[12.5px] font-semibold text-ink marker:hidden">
@@ -262,8 +259,8 @@ export default async function FlightsPage() {
         </div>
 
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-          <h2 className="text-[16px] font-bold text-ink">Request a flight quote</h2>
-          <p className="mt-1 text-[11.5px] text-slate-500">A specialist replies within one business day.</p>
+          <h2 className="text-[16px] font-bold text-ink">ফ্লাইটের কোট চান</h2>
+          <p className="mt-1 text-[11.5px] text-slate-500">একজন বিশেষজ্ঞ এক কর্মদিবসের মধ্যে উত্তর দেবেন।</p>
           <div className="mt-5">
             <InquiryForm defaultInterest="Flights" />
           </div>
