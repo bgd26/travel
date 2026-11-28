@@ -82,7 +82,7 @@ export function ModulePlaceholder({ pathname, role }: { pathname: string; role: 
       ]
     : [
         "Records linked to the unified booking, customer and finance ledgers",
-        "Filters, bulk actions and exports following the 3M Tours design system",
+        "Filters, bulk actions and exports following the BGD26 Tours design system",
         "Role-based permissions and activity logging",
         "Supabase-ready schema with seed data for evaluation",
       ];
@@ -120,7 +120,7 @@ export function ModulePlaceholder({ pathname, role }: { pathname: string; role: 
                   <Badge tone="amber">Module scaffold</Badge>
                 </div>
                 <p className="mt-1 max-w-xl text-[12px] leading-5 text-muted">
-                  This route resolves through the 3M Tours module registry. The navigation entry, breadcrumb, permissions boundary and
+                  This route resolves through the BGD26 Tours module registry. The navigation entry, breadcrumb, permissions boundary and
                   design language are in place; the data workflow can be layered in without changing the rest of the ERP.
                 </p>
               </div>
