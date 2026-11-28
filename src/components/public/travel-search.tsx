@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { FileCheck2, Hotel, Landmark, MessageCircle, Palmtree, Plane } from "lucide-react";
+import { FileCheck2, Hotel, Landmark, MessageCircle, Palmtree, Plane, Search } from "lucide-react";
 import { tpl, ui, type Lang } from "@/lib/i18n";
 import { waLink } from "@/lib/site-facts";
 import { cn, formatMoney } from "@/lib/utils";
@@ -133,6 +133,23 @@ export function TravelSearch({
     lines.push(`Cabin: ${flightCabin}`);
     lines.push(`Transit: ${flightTransit}`);
     openWhatsApp(lines);
+  }
+
+  function openLiveFlights() {
+    let query: string;
+    if (flightTripType === "multi") {
+      const legs = flightLegs
+        .filter((leg) => leg.from || leg.to)
+        .map((leg) => `from ${leg.from || "?"} to ${leg.to || "?"}${leg.date ? ` on ${leg.date}` : ""}`);
+      query = `Flights ${legs.join(", then ")}`;
+    } else {
+      query = `Flights from ${flightFrom || "Dhaka"} to ${flightTo || "Dubai"}${flightDepart ? ` on ${flightDepart}` : ""}`;
+      if (flightTripType === "round" && flightReturn) query += ` returning ${flightReturn}`;
+      if (flightTripType === "oneway") query += " one way";
+    }
+    if (flightCabin !== "Economy") query += `, ${flightCabin.toLowerCase()} class`;
+    if (flightTransit === "Direct only (non-stop)") query += ", non-stop only";
+    window.open(`https://www.google.com/travel/flights?q=${encodeURIComponent(query)}`, "_blank", "noopener,noreferrer");
   }
 
   function submitHotels(event: React.FormEvent<HTMLFormElement>) {
@@ -436,7 +453,14 @@ export function TravelSearch({
                   ))}
               </select>
             </div>
-            <div className="flex items-end sm:col-span-2 lg:col-span-3 lg:justify-end">
+            <div className="flex flex-wrap items-end gap-2 sm:col-span-2 lg:col-span-3 lg:justify-end">
+              <button
+                type="button"
+                onClick={openLiveFlights}
+                className="inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-xl border border-primary/30 bg-white px-6 text-[12.5px] font-semibold text-primary transition hover:bg-primary/5 lg:w-auto"
+              >
+                <Search className="h-3.5 w-3.5" /> {t.tsLiveSearch}
+              </button>
               <button type="submit" className={buttonClass}>
                 <MessageCircle className="h-3.5 w-3.5" /> {t.tsBtnFlights}
               </button>
