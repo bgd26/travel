@@ -79,7 +79,7 @@ export function Sidebar({ user, collapsed, onCollapsedChange, mobileOpen, onMobi
             <Sparkles className="h-[18px] w-[18px]" />
           </span>
           <span className={cn("min-w-0 leading-tight", rail && "lg:hidden")}>
-            <span className="block text-[15px] font-semibold tracking-tight text-ink">3M Tours</span>
+            <span className="block text-[15px] font-semibold tracking-tight text-ink">BGD26 Tours</span>
             <span className="block text-[9px] font-semibold uppercase tracking-[0.22em] text-muted">&amp; Travels</span>
           </span>
         </Link>
