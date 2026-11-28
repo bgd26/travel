@@ -74,6 +74,16 @@ export function TravelSearch({
   const [flightReturn, setFlightReturn] = useState("");
   const [flightPassengers, setFlightPassengers] = useState("1 adult");
   const [flightCabin, setFlightCabin] = useState("Economy");
+  const [flightTripType, setFlightTripType] = useState<"oneway" | "round" | "multi">("round");
+  const [flightTransit, setFlightTransit] = useState("Any (cheapest first)");
+  const [flightLegs, setFlightLegs] = useState<{ from: string; to: string; date: string }[]>([
+    { from: "", to: "", date: "" },
+    { from: "", to: "", date: "" },
+  ]);
+
+  function updateLeg(index: number, field: "from" | "to" | "date", value: string) {
+    setFlightLegs((legs) => legs.map((leg, i) => (i === index ? { ...leg, [field]: value } : leg)));
+  }
 
   const [hotelPlace, setHotelPlace] = useState("");
   const [hotelCheckIn, setHotelCheckIn] = useState("");
@@ -104,15 +114,25 @@ export function TravelSearch({
 
   function submitFlights(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    openWhatsApp([
-      "Assalamu Alaikum! Please check flight fares for me.",
-      `Flying from: ${flightFrom || "—"}`,
-      `Flying to: ${flightTo || "—"}`,
-      `Departure date: ${dateLabel(flightDepart)}`,
-      `Return date: ${flightReturn ? dateLabel(flightReturn) : "One way / not decided"}`,
-      `Passengers: ${flightPassengers}`,
-      `Cabin: ${flightCabin}`,
-    ]);
+    const tripTypeLabel =
+      flightTripType === "oneway" ? "One way" : flightTripType === "multi" ? "Multi-city" : "Round trip";
+    const lines = ["Assalamu Alaikum! Please check flight fares for me.", `Trip type: ${tripTypeLabel}`];
+    if (flightTripType === "multi") {
+      flightLegs.forEach((leg, index) => {
+        lines.push(`Flight ${index + 1}: ${leg.from || "—"} to ${leg.to || "—"} — ${dateLabel(leg.date)}`);
+      });
+    } else {
+      lines.push(`Flying from: ${flightFrom || "—"}`);
+      lines.push(`Flying to: ${flightTo || "—"}`);
+      lines.push(`Departure date: ${dateLabel(flightDepart)}`);
+      if (flightTripType === "round") {
+        lines.push(`Return date: ${flightReturn ? dateLabel(flightReturn) : "Not decided yet"}`);
+      }
+    }
+    lines.push(`Passengers: ${flightPassengers}`);
+    lines.push(`Cabin: ${flightCabin}`);
+    lines.push(`Transit: ${flightTransit}`);
+    openWhatsApp(lines);
   }
 
   function submitHotels(event: React.FormEvent<HTMLFormElement>) {
@@ -222,28 +242,145 @@ export function TravelSearch({
 
         {tab === "flights" ? (
           <form onSubmit={submitFlights} className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-            <div>
-              <label className={labelClass} htmlFor="wa-flight-from">{t.tsFlyingFrom}</label>
-              <input
-                id="wa-flight-from"
-                type="text"
-                value={flightFrom}
-                onChange={(event) => setFlightFrom(event.target.value)}
-                placeholder="e.g. Dhaka"
-                className={inputClass}
-              />
+            <div className="sm:col-span-2 lg:col-span-3">
+              <span className={labelClass}>{t.tsTripType}</span>
+              <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label={t.tsTripType}>
+                {(
+                  [
+                    { key: "oneway", label: t.tsOneWay },
+                    { key: "round", label: t.tsRoundTrip },
+                    { key: "multi", label: t.tsMultiCity },
+                  ] as const
+                ).map((option) => (
+                  <button
+                    key={option.key}
+                    type="button"
+                    role="radio"
+                    aria-checked={flightTripType === option.key}
+                    onClick={() => setFlightTripType(option.key)}
+                    className={`rounded-full px-3.5 py-2 text-[12px] font-semibold transition ${
+                      flightTripType === option.key
+                        ? "bg-primary text-white shadow-sm"
+                        : "border border-slate-200 bg-white text-slate-600 hover:border-primary/40 hover:text-primary"
+                    }`}
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
             </div>
-            <div>
-              <label className={labelClass} htmlFor="wa-flight-to">{t.tsFlyingTo}</label>
-              <input
-                id="wa-flight-to"
-                type="text"
-                value={flightTo}
-                onChange={(event) => setFlightTo(event.target.value)}
-                placeholder="e.g. Dubai"
-                className={inputClass}
-              />
-            </div>
+
+            {flightTripType !== "multi" ? (
+              <>
+                <div>
+                  <label className={labelClass} htmlFor="wa-flight-from">{t.tsFlyingFrom}</label>
+                  <input
+                    id="wa-flight-from"
+                    type="text"
+                    value={flightFrom}
+                    onChange={(event) => setFlightFrom(event.target.value)}
+                    placeholder="e.g. Dhaka"
+                    className={inputClass}
+                  />
+                </div>
+                <div>
+                  <label className={labelClass} htmlFor="wa-flight-to">{t.tsFlyingTo}</label>
+                  <input
+                    id="wa-flight-to"
+                    type="text"
+                    value={flightTo}
+                    onChange={(event) => setFlightTo(event.target.value)}
+                    placeholder="e.g. Dubai"
+                    className={inputClass}
+                  />
+                </div>
+                <div>
+                  <label className={labelClass} htmlFor="wa-flight-depart">{t.tsDepartureDate}</label>
+                  <input
+                    id="wa-flight-depart"
+                    type="date"
+                    value={flightDepart}
+                    onChange={(event) => setFlightDepart(event.target.value)}
+                    className={inputClass}
+                  />
+                </div>
+                {flightTripType === "round" ? (
+                  <div>
+                    <label className={labelClass} htmlFor="wa-flight-return">{t.tsReturnDate}</label>
+                    <input
+                      id="wa-flight-return"
+                      type="date"
+                      value={flightReturn}
+                      onChange={(event) => setFlightReturn(event.target.value)}
+                      className={inputClass}
+                    />
+                  </div>
+                ) : null}
+              </>
+            ) : (
+              <div className="space-y-2.5 sm:col-span-2 lg:col-span-3">
+                {flightLegs.map((leg, index) => (
+                  <div key={index} className="rounded-xl border border-slate-200 bg-slate-50/60 p-2.5">
+                    <div className="mb-2 flex items-center justify-between">
+                      <span className="text-[11px] font-bold text-ink">{tpl(t.tsLeg, { n: index + 1 })}</span>
+                      {flightLegs.length > 2 ? (
+                        <button
+                          type="button"
+                          onClick={() => setFlightLegs((legs) => legs.filter((_, i) => i !== index))}
+                          className="text-[11px] font-semibold text-red-500 hover:underline"
+                        >
+                          {t.tsRemoveLeg}
+                        </button>
+                      ) : null}
+                    </div>
+                    <div className="grid gap-2.5 sm:grid-cols-3">
+                      <div>
+                        <label className={labelClass} htmlFor={`wa-leg-from-${index}`}>{t.tsFlyingFrom}</label>
+                        <input
+                          id={`wa-leg-from-${index}`}
+                          type="text"
+                          value={leg.from}
+                          onChange={(event) => updateLeg(index, "from", event.target.value)}
+                          placeholder="e.g. Dhaka"
+                          className={inputClass}
+                        />
+                      </div>
+                      <div>
+                        <label className={labelClass} htmlFor={`wa-leg-to-${index}`}>{t.tsFlyingTo}</label>
+                        <input
+                          id={`wa-leg-to-${index}`}
+                          type="text"
+                          value={leg.to}
+                          onChange={(event) => updateLeg(index, "to", event.target.value)}
+                          placeholder="e.g. Dubai"
+                          className={inputClass}
+                        />
+                      </div>
+                      <div>
+                        <label className={labelClass} htmlFor={`wa-leg-date-${index}`}>{t.tsDepartureDate}</label>
+                        <input
+                          id={`wa-leg-date-${index}`}
+                          type="date"
+                          value={leg.date}
+                          onChange={(event) => updateLeg(index, "date", event.target.value)}
+                          className={inputClass}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                ))}
+                {flightLegs.length < 4 ? (
+                  <button
+                    type="button"
+                    onClick={() => setFlightLegs((legs) => [...legs, { from: legs[legs.length - 1]?.to ?? "", to: "", date: "" }])}
+                    className="text-[12px] font-semibold text-primary hover:underline"
+                  >
+                    + {t.tsAddLeg}
+                  </button>
+                ) : null}
+              </div>
+            )}
+
             <div>
               <label className={labelClass} htmlFor="wa-flight-cabin">{t.tsCabin}</label>
               <select
@@ -258,24 +395,17 @@ export function TravelSearch({
               </select>
             </div>
             <div>
-              <label className={labelClass} htmlFor="wa-flight-depart">{t.tsDepartureDate}</label>
-              <input
-                id="wa-flight-depart"
-                type="date"
-                value={flightDepart}
-                onChange={(event) => setFlightDepart(event.target.value)}
+              <label className={labelClass} htmlFor="wa-flight-transit">{t.tsTransit}</label>
+              <select
+                id="wa-flight-transit"
+                value={flightTransit}
+                onChange={(event) => setFlightTransit(event.target.value)}
                 className={inputClass}
-              />
-            </div>
-            <div>
-              <label className={labelClass} htmlFor="wa-flight-return">{t.tsReturnDate}</label>
-              <input
-                id="wa-flight-return"
-                type="date"
-                value={flightReturn}
-                onChange={(event) => setFlightReturn(event.target.value)}
-                className={inputClass}
-              />
+              >
+                <option value="Any (cheapest first)">{t.tsTransitAny}</option>
+                <option value="Direct only (non-stop)">{t.tsTransitDirect}</option>
+                <option value="Up to 1 stop">{t.tsTransitMax1}</option>
+              </select>
             </div>
             <div>
               <label className={labelClass} htmlFor="wa-flight-passengers">{t.tsPassengers}</label>
