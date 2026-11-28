@@ -9,7 +9,7 @@ import { pageAccentStyle, pageContent } from "@/lib/site-pages";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Tell 3M Tours & Travels about your next journey. A specialist replies with availability, options and a clear quote.",
+  description: "Tell BGD26 Tours & Travels about your next journey. A specialist replies with availability, options and a clear quote.",
 };
 
 export default async function ContactPage({
