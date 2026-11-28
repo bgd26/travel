@@ -76,7 +76,7 @@ export function AdminShell({
 
         <footer className="mx-auto flex w-full max-w-[1560px] flex-col items-center justify-between gap-1 px-4 pb-5 pt-2 text-[10.5px] text-slate-400 sm:flex-row sm:px-6 lg:px-8">
           <p>
-            © {new Date().getFullYear()} 3M Tours & Travels Ltd. · {process.env.NEXT_PUBLIC_APP_NAME || "3M Tours & Travels ERP"}
+            © {new Date().getFullYear()} BGD26 Tours & Travels Ltd. · "BGD26 Tours & Travels ERP"
           </p>
           <p className="flex items-center gap-3">
             <span>v0.1 · Workspace</span>
