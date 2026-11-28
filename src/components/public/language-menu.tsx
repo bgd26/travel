@@ -53,7 +53,7 @@ export function LanguageMenu({ lang = "bn", tone = "light" }: { lang?: Lang; ton
             : "border-slate-200 text-slate-600 hover:border-slate-300 hover:text-ink",
         )}
       >
-        <Globe2 className="h-3.5 w-3.5" /> {lang === "bn" ? "বাং" : "EN"}
+        <Globe2 className="h-3.5 w-3.5" /> {lang === "bn" ? "বাংলা" : "English"}
         <ChevronDown className={cn("h-3 w-3 transition", open && "rotate-180")} />
       </button>
 
