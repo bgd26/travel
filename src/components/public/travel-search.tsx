@@ -105,7 +105,7 @@ export function TravelSearch({
   function submitHolidays(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     openWhatsApp([
-      "Assalamu Alaikum! I would like holiday quotes from 3M Tours & Travels.",
+      "Assalamu Alaikum! I would like holiday quotes from BGD26 Tours & Travels.",
       `Destination: ${holidayDestination || "Please advise me"}`,
       `Travel month: ${monthLabel(holidayMonth)}`,
       `Travellers: ${holidayTravellers}`,
@@ -227,9 +227,15 @@ export function TravelSearch({
                 onChange={(event) => setHolidayTravellers(event.target.value)}
                 className={inputClass}
               >
-                {["1 adult", "2 adults", "2 adults, 1 child", "2 adults, 2 children", "Group of 5+"].map((option) => (
-                  <option key={option} value={option}>{option}</option>
-                ))}
+                {[
+                    { value: "1 adult", label: t.optAdults1 },
+                    { value: "2 adults", label: t.optAdults2 },
+                    { value: "2 adults, 1 child", label: t.optAdults2Child1 },
+                    { value: "2 adults, 2 children", label: t.optAdults2Children2 },
+                    { value: "Group of 5+", label: t.optGroup5 },
+                  ].map((option) => (
+                    <option key={option.value} value={option.value}>{option.label}</option>
+                  ))}
               </select>
             </div>
             <div className="flex items-end">
@@ -279,7 +285,7 @@ export function TravelSearch({
                     type="text"
                     value={flightFrom}
                     onChange={(event) => setFlightFrom(event.target.value)}
-                    placeholder="e.g. Dhaka"
+                    placeholder={t.tsPlaceholderFrom}
                     className={inputClass}
                   />
                 </div>
@@ -290,7 +296,7 @@ export function TravelSearch({
                     type="text"
                     value={flightTo}
                     onChange={(event) => setFlightTo(event.target.value)}
-                    placeholder="e.g. Dubai"
+                    placeholder={t.tsPlaceholderTo}
                     className={inputClass}
                   />
                 </div>
@@ -341,7 +347,7 @@ export function TravelSearch({
                           type="text"
                           value={leg.from}
                           onChange={(event) => updateLeg(index, "from", event.target.value)}
-                          placeholder="e.g. Dhaka"
+                          placeholder={t.tsPlaceholderFrom}
                           className={inputClass}
                         />
                       </div>
@@ -352,7 +358,7 @@ export function TravelSearch({
                           type="text"
                           value={leg.to}
                           onChange={(event) => updateLeg(index, "to", event.target.value)}
-                          placeholder="e.g. Dubai"
+                          placeholder={t.tsPlaceholderTo}
                           className={inputClass}
                         />
                       </div>
@@ -389,9 +395,13 @@ export function TravelSearch({
                 onChange={(event) => setFlightCabin(event.target.value)}
                 className={inputClass}
               >
-                {["Economy", "Premium economy", "Business"].map((option) => (
-                  <option key={option} value={option}>{option}</option>
-                ))}
+                {[
+                    { value: "Economy", label: t.optCabinEconomy },
+                    { value: "Premium economy", label: t.optCabinPremium },
+                    { value: "Business", label: t.optCabinBusiness },
+                  ].map((option) => (
+                    <option key={option.value} value={option.value}>{option.label}</option>
+                  ))}
               </select>
             </div>
             <div>
@@ -415,9 +425,15 @@ export function TravelSearch({
                 onChange={(event) => setFlightPassengers(event.target.value)}
                 className={inputClass}
               >
-                {["1 adult", "2 adults", "3 adults", "Family (adults + children)", "Group of 5+"].map((option) => (
-                  <option key={option} value={option}>{option}</option>
-                ))}
+                {[
+                    { value: "1 adult", label: t.optAdults1 },
+                    { value: "2 adults", label: t.optAdults2 },
+                    { value: "3 adults", label: t.optAdults3 },
+                    { value: "Family (adults + children)", label: t.optFamily },
+                    { value: "Group of 5+", label: t.optGroup5 },
+                  ].map((option) => (
+                    <option key={option.value} value={option.value}>{option.label}</option>
+                  ))}
               </select>
             </div>
             <div className="flex items-end sm:col-span-2 lg:col-span-3 lg:justify-end">
@@ -452,9 +468,14 @@ export function TravelSearch({
                 onChange={(event) => setHotelRooms(event.target.value)}
                 className={inputClass}
               >
-                {["1 room", "2 rooms", "3 rooms", "4+ rooms"].map((option) => (
-                  <option key={option} value={option}>{option}</option>
-                ))}
+                {[
+                    { value: "1 room", label: t.optRoom1 },
+                    { value: "2 rooms", label: t.optRoom2 },
+                    { value: "3 rooms", label: t.optRoom3 },
+                    { value: "4+ rooms", label: t.optRoom4 },
+                  ].map((option) => (
+                    <option key={option.value} value={option.value}>{option.label}</option>
+                  ))}
               </select>
             </div>
             <div>
@@ -465,9 +486,15 @@ export function TravelSearch({
                 onChange={(event) => setHotelGuests(event.target.value)}
                 className={inputClass}
               >
-                {["1 guest", "2 guests", "3 guests", "4 guests", "5+ guests"].map((option) => (
-                  <option key={option} value={option}>{option}</option>
-                ))}
+                {[
+                    { value: "1 guest", label: t.optGuest1 },
+                    { value: "2 guests", label: t.optGuest2 },
+                    { value: "3 guests", label: t.optGuest3 },
+                    { value: "4 guests", label: t.optGuest4 },
+                    { value: "5+ guests", label: t.optGuest5 },
+                  ].map((option) => (
+                    <option key={option.value} value={option.value}>{option.label}</option>
+                  ))}
               </select>
             </div>
             <div>
@@ -522,9 +549,14 @@ export function TravelSearch({
                 onChange={(event) => setVisaApplicants(event.target.value)}
                 className={inputClass}
               >
-                {["1 applicant", "2 applicants", "3 applicants", "Family application"].map((option) => (
-                  <option key={option} value={option}>{option}</option>
-                ))}
+                {[
+                    { value: "1 applicant", label: t.optApplicant1 },
+                    { value: "2 applicants", label: t.optApplicant2 },
+                    { value: "3 applicants", label: t.optApplicant3 },
+                    { value: "Family application", label: t.optFamilyApplication },
+                  ].map((option) => (
+                    <option key={option.value} value={option.value}>{option.label}</option>
+                  ))}
               </select>
             </div>
             <div>
@@ -571,9 +603,15 @@ export function TravelSearch({
                 onChange={(event) => setHajjPilgrims(event.target.value)}
                 className={inputClass}
               >
-                {["1 pilgrim", "2 pilgrims", "3 pilgrims", "4 pilgrims", "Family / group of 5+"].map((option) => (
-                  <option key={option} value={option}>{option}</option>
-                ))}
+                {[
+                    { value: "1 pilgrim", label: t.optPilgrim1 },
+                    { value: "2 pilgrims", label: t.optPilgrim2 },
+                    { value: "3 pilgrims", label: t.optPilgrim3 },
+                    { value: "4 pilgrims", label: t.optPilgrim4 },
+                    { value: "Family / group of 5+", label: t.optFamilyGroup5 },
+                  ].map((option) => (
+                    <option key={option.value} value={option.value}>{option.label}</option>
+                  ))}
               </select>
             </div>
             <div className="flex items-end">
