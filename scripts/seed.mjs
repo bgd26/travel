@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 3M Tours & Travels ERP — Supabase seed script
+ * BGD26 Tours & Travels ERP — Supabase seed script
  *
  * Usage:
  *   NEXT_PUBLIC_SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... npm run db:seed
