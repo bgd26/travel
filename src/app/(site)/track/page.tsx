@@ -5,8 +5,8 @@ import { getPublicSettings } from "@/lib/db/public";
 import { getLang, ui } from "@/lib/i18n";
 
 export const metadata: Metadata = {
-  title: "Track your booking — 3M Tours & Travels",
-  description: "Check your 3M Tours & Travels booking status, payments and desk updates with your booking reference and mobile number.",
+  title: "Track your booking",
+  description: "Check your BGD26 Tours & Travels booking status, payments and desk updates with your booking reference and mobile number.",
 };
 
 export default async function TrackPage() {
