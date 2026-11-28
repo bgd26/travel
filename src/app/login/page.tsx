@@ -33,7 +33,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
               <Sparkles className="h-5 w-5 text-cyan-200" />
             </span>
             <div>
-              <p className="text-lg font-semibold tracking-tight">3M Tours</p>
+              <p className="text-lg font-semibold tracking-tight">BGD26 Tours</p>
               <p className="text-[11px] uppercase tracking-[0.24em] text-white/50">&amp; Travels</p>
             </div>
           </div>
@@ -67,7 +67,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         </div>
 
         <div className="relative flex items-end justify-between gap-6 text-[11px] text-white/45">
-          <p>© {new Date().getFullYear()} 3M Tours & Travels Ltd. · Dhaka, Bangladesh</p>
+          <p>© {new Date().getFullYear()} BGD26 Tours & Travels Ltd. · Feni, Bangladesh</p>
           <a href="https://supabase.com" className="inline-flex items-center gap-1 hover:text-white/80" target="_blank" rel="noreferrer">
             Supabase-ready <ArrowUpRight className="h-3 w-3" />
           </a>
@@ -81,7 +81,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
               <Sparkles className="h-5 w-5" />
             </span>
             <div>
-              <p className="text-base font-semibold tracking-tight">3M Tours & Travels ERP</p>
+              <p className="text-base font-semibold tracking-tight">BGD26 Tours & Travels ERP</p>
               <p className="text-[11px] text-muted">Operations workspace</p>
             </div>
           </div>
