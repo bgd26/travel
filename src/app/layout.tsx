@@ -4,12 +4,12 @@ import { getLang } from "@/lib/i18n";
 
 export const metadata: Metadata = {
   title: {
-    default: "3M Tours & Travels ERP — Travel operations, without the spreadsheets",
-    template: "%s · 3M Tours & Travels ERP",
+    default: "BGD26 Tours & Travels ERP — Travel operations, without the spreadsheets",
+    template: "%s · BGD26 Tours & Travels ERP",
   },
   description:
     "A modular travel agency ERP for tours, hotels, visas, Hajj and Umrah, CRM, finance and operations.",
-  applicationName: "3M Tours & Travels ERP",
+  applicationName: "BGD26 Tours & Travels ERP",
 };
 
 export const viewport: Viewport = {
