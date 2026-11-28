@@ -8,7 +8,7 @@ import { waLink } from "@/lib/site-facts";
 export const metadata: Metadata = {
   title: "Booking, payment & cancellation policies",
   description:
-    "How booking works at 3M Tours & Travels: enquiry-based booking, bKash, Nagad and bank transfer payments with written receipts, free holiday cancellation up to 7 days before departure, and visa refunds that follow embassy policy.",
+    "How booking works at BGD26 Tours & Travels: enquiry-based booking, bKash, Nagad and bank transfer payments with written receipts, free holiday cancellation up to 7 days before departure, and visa refunds that follow embassy policy.",
 };
 
 export default async function PoliciesPage() {
