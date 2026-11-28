@@ -31,6 +31,7 @@ export function SiteHeader({
 }) {
   const t = ui[lang];
   const LINKS = [
+    { label: t.serviceFlightsTitle, href: "/flights" },
     { label: t.navHolidays, href: "/tours" },
     { label: t.navHajj, href: "/hajj-umrah" },
     { label: t.navVisa, href: "/visas" },
@@ -38,6 +39,7 @@ export function SiteHeader({
     { label: t.navContact, href: "/contact" },
   ];
   const MOBILE_LINKS = [
+    { label: t.serviceFlightsTitle, href: "/flights" },
     { label: t.navHolidayPackages, href: "/tours" },
     { label: t.navHajj, href: "/hajj-umrah" },
     { label: t.navVisaServices, href: "/visas" },
