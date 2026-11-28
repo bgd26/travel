@@ -32,7 +32,6 @@ export function SiteFooter({ settings, lang = "bn" }: { settings: AppSettings; l
         { label: t.navContactHours, href: "/contact" },
         { label: t.flPlanTrip, href: "/plan" },
         { label: t.flCustomerPortal, href: "/portal" },
-        { label: t.flStaffSignIn, href: "/login" },
       ],
     },
   ];
