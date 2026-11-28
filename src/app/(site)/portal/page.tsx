@@ -3,6 +3,8 @@ import Link from "next/link";
 import { ArrowRight, FileText, LockKeyhole, ReceiptText, Ticket, UserRound } from "lucide-react";
 import { PageBanner, bannerCardClass } from "@/components/public/page-banner";
 import { getPublicSettings } from "@/lib/db/public";
+import { TrackForm } from "@/components/public/track-form";
+import { getLang, ui } from "@/lib/i18n";
 import { pageAccentStyle, pageContent } from "@/lib/site-pages";
 
 export const metadata: Metadata = {
@@ -19,6 +21,9 @@ const BENEFITS = [
 
 export default async function PortalPage() {
   const settings = await getPublicSettings();
+  const lang = await getLang();
+  const t = ui[lang];
+  const whatsapp = settings.appearance.brand.whatsapp || settings.phone;
   const pageSettings = settings.pages.portal;
   const hero = pageContent("portal", pageSettings);
 
@@ -53,19 +58,11 @@ export default async function PortalPage() {
 
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
               <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                <p className="text-[12.5px] font-semibold text-ink">Portal sign-in</p>
-                <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[9.5px] font-semibold text-amber-700">Coming soon</span>
+                <p className="text-[12.5px] font-semibold text-ink">{t.trackTitle}</p>
+                
               </div>
-              <div className="mt-4 space-y-3">
-                <div>
-                  <label className="mb-1.5 block text-[10.5px] font-semibold uppercase tracking-wide text-slate-500">Email or booking reference</label>
-                  <input disabled placeholder="you@example.com or TB-000001" className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-[12px] text-slate-400" />
-                </div>
-                <div>
-                  <label className="mb-1.5 block text-[10.5px] font-semibold uppercase tracking-wide text-slate-500">Password</label>
-                  <input disabled type="password" placeholder="••••••••" className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-[12px] text-slate-400" />
-                </div>
-                <button disabled className="h-10 w-full rounded-xl bg-slate-200 text-[12px] font-semibold text-slate-500">Sign in (not yet available)</button>
+              <div className="mt-4">
+                <TrackForm lang={lang} whatsapp={whatsapp} />
               </div>
               <p className="mt-3 text-center text-[10px] leading-4 text-slate-400">
                 Staff can sign in to the operations workspace from the <Link href="/login" className="font-semibold text-primary hover:underline">staff login</Link>.
