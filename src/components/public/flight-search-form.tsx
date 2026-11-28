@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeftRight, ArrowRight, CalendarDays, Plane, Plus, Search, X } from "lucide-react";
+import { ArrowLeftRight, ArrowRight, CalendarDays, ExternalLink, Plane, Plus, Search, X } from "lucide-react";
 import {
   AIRPORTS,
   CABIN_CLASSES,
@@ -157,6 +157,26 @@ export function FlightSearchForm({
       });
     }
     router.push(`/flights/search?${params.toString()}`);
+  }
+
+  function openLiveSearch() {
+    const cityOf = (code: string) => airportByCode(code)?.city ?? code;
+    let query: string;
+    if (trip === "multi") {
+      const legs = [
+        { from, to, depart },
+        ...extraLegs,
+      ].map((leg) => `from ${cityOf(leg.from)} to ${cityOf(leg.to)} on ${leg.depart}`);
+      query = `Flights ${legs.join(", then ")}`;
+    } else {
+      query = `Flights from ${cityOf(from)} to ${cityOf(to)} on ${depart}`;
+      if (trip === "round") query += ` returning ${ret}`;
+      if (trip === "oneway") query += " one way";
+    }
+    if (cabin !== "economy") query += `, ${cabin.replace("_", " ")} class`;
+    const travellers = adults + children + infants;
+    if (travellers > 1) query += ` for ${travellers} passengers`;
+    window.open(`https://www.google.com/travel/flights?q=${encodeURIComponent(query)}`, "_blank", "noopener,noreferrer");
   }
 
   return (
@@ -447,12 +467,19 @@ export function FlightSearchForm({
               ))}
             </select>
           </div>
-          <div className="flex items-end">
+          <div className="flex flex-wrap items-end gap-2">
             <button
               type="submit"
               className="inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-primary px-5 text-[12.5px] font-semibold text-white shadow-sm transition hover:bg-primary-strong lg:w-auto"
             >
               <Search className="h-3.5 w-3.5" /> Search flights <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={openLiveSearch}
+              className="inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-xl border border-primary/30 bg-white px-5 text-[12.5px] font-semibold text-primary transition hover:bg-primary/5 lg:w-auto"
+            >
+              Live fares on Google Flights <ExternalLink className="h-3.5 w-3.5" />
             </button>
           </div>
         </div>
