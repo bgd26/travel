@@ -394,6 +394,32 @@ const en = {
     "Tap the button and WhatsApp opens with your request already written — no account needed, no online payment. A specialist replies with seat availability and a written quote.",
   tsHajjOption: "{days} days — {price} per pilgrim",
 
+  // Booking tracking
+  navTrack: "Track booking",
+  trackTitle: "Track your booking",
+  trackSubtitle:
+    "Enter your booking reference and the mobile number used for the booking to see the latest status, payments and updates from our desk.",
+  trackRefLabel: "Booking reference",
+  trackPhoneLabel: "Mobile number",
+  trackPhonePlaceholder: "01XXXXXXXXX",
+  trackButton: "See status",
+  trackSearching: "Searching\u2026",
+  trackNotFound:
+    "No booking matched that reference and mobile number. Please check both and try again \u2014 or message us on WhatsApp and we will look it up for you.",
+  trackError: "Something went wrong while looking up your booking. Please try again in a moment.",
+  trackSteps: ["Enquiry received", "Being prepared", "Booking confirmed", "Ready to travel", "Completed"],
+  trackCancelled: "This booking has been cancelled. Please contact the desk for help.",
+  trackOnHold: "This booking is temporarily on hold. The desk will update you shortly.",
+  trackTotal: "Total",
+  trackPaid: "Paid",
+  trackDue: "Due",
+  trackFullyPaid: "Fully paid \u2014 thank you.",
+  trackTravelDate: "Travel date",
+  trackTravellersLabel: "Travellers",
+  trackUpdates: "Updates from the desk",
+  trackNoUpdates: "No updates yet \u2014 the desk will post progress here.",
+  trackHelp: "Anything unclear? Message the desk on WhatsApp.",
+
   // Pagination
   showing: "Showing",
   of: "of",
@@ -763,6 +789,32 @@ const bn: UiDict = {
   tsFootnote:
     "বাটনে চাপ দিলেই আপনার অনুরোধ লেখা অবস্থায় WhatsApp খুলে যাবে — কোনো অ্যাকাউন্ট লাগবে না, অনলাইন পেমেন্টও নয়। একজন বিশেষজ্ঞ খালি সিটের খবর আর লিখিত কোটসহ উত্তর দেবেন।",
   tsHajjOption: "{days} দিন — {price} প্রতি হাজী",
+
+  // Booking tracking
+  navTrack: "বুকিংয়ের অবস্থা",
+  trackTitle: "বুকিংয়ের অবস্থা দেখুন",
+  trackSubtitle:
+    "বুকিং নম্বর আর বুকিংয়ের সময় দেওয়া মোবাইল নম্বরটি লিখুন — সর্বশেষ অবস্থা, পেমেন্ট আর ডেস্কের আপডেট দেখতে পাবেন।",
+  trackRefLabel: "বুকিং নম্বর",
+  trackPhoneLabel: "মোবাইল নম্বর",
+  trackPhonePlaceholder: "01XXXXXXXXX",
+  trackButton: "অবস্থা দেখুন",
+  trackSearching: "খোঁজা হচ্ছে\u2026",
+  trackNotFound:
+    "এই বুকিং নম্বর ও মোবাইল নম্বরে কোনো বুকিং মেলেনি। দুটি আবার মিলিয়ে চেষ্টা করুন — অথবা WhatsApp-এ মেসেজ করুন, আমরা খুঁজে দেব।",
+  trackError: "বুকিং খুঁজতে গিয়ে সমস্যা হয়েছে। একটু পরে আবার চেষ্টা করুন।",
+  trackSteps: ["জিজ্ঞাসা গৃহীত", "প্রস্তুতি চলছে", "বুকিং নিশ্চিত", "যাত্রার জন্য প্রস্তুত", "সম্পন্ন"],
+  trackCancelled: "এই বুকিংটি বাতিল করা হয়েছে। সাহায্যের জন্য ডেস্কে যোগাযোগ করুন।",
+  trackOnHold: "এই বুকিংটি সাময়িকভাবে স্থগিত আছে। ডেস্ক শীঘ্রই আপডেট জানাবে।",
+  trackTotal: "মোট",
+  trackPaid: "জমা হয়েছে",
+  trackDue: "বাকি আছে",
+  trackFullyPaid: "পুরো টাকা পরিশোধ হয়েছে — ধন্যবাদ।",
+  trackTravelDate: "ভ্রমণের তারিখ",
+  trackTravellersLabel: "ভ্রমণকারী",
+  trackUpdates: "ডেস্কের আপডেট",
+  trackNoUpdates: "এখনো কোনো আপডেট নেই — অগ্রগতি হলে ডেস্ক এখানে জানিয়ে দেবে।",
+  trackHelp: "কিছু বুঝতে সমস্যা হলে ডেস্ককে WhatsApp-এ মেসেজ করুন।",
 
   // Pagination
   showing: "দেখানো হচ্ছে",
