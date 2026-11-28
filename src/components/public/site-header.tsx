@@ -11,7 +11,7 @@ import { SITE_CITY_LINE, SITE_PHONE_DISPLAY, waLink } from "@/lib/site-facts";
 import { cn } from "@/lib/utils";
 
 export function SiteHeader({
-  siteName = "3M Tours & Travels",
+  siteName = "BGD26 Tours & Travels",
   signedIn = false,
   logoUrl = "",
   logoText = "3M",
