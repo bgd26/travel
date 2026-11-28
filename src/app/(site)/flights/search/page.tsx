@@ -45,7 +45,7 @@ import { formatMoney } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Flight search",
   description:
-    "Search one-way and round-trip flights from Dhaka, Chattogram, Sylhet and Cox's Bazar. See indicative fares instantly and send the route to the 3M Tours & Travels flight desk for live options.",
+    "Search one-way and round-trip flights from Dhaka, Chattogram, Sylhet and Cox's Bazar. See indicative fares instantly and send the route to the BGD26 Tours & Travels flight desk for live options.",
 };
 
 const POPULAR_ROUTES = [
