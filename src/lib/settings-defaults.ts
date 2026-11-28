@@ -91,9 +91,9 @@ export const DEFAULT_APPEARANCE: SiteAppearance = {
   },
   sections: DEFAULT_SECTIONS,
   seo: {
-    title: "3M Tours & Travels — Holidays, Flight, hotels, Hajj and Umrah",
+    title: "BGD26 Tours & Travels — Holidays, Flight, hotels, Hajj and Umrah",
     description:
-      "Search holidays, flights, hotel stays, visa services and Hajj & Umrah packages from 3M Tours & Travels. Transparent BDT pricing, confirmed by a real Feni travel desk.",
+      "Search holidays, flights, hotel stays, visa services and Hajj & Umrah packages from BGD26 Tours & Travels. Transparent BDT pricing, confirmed by a real Feni travel desk.",
     ogImageUrl: "/media/hero-maldives-bungalows.jpg",
   },
 };
@@ -158,9 +158,9 @@ export const DEFAULT_PAGES: SitePages = Object.fromEntries(
 export const DEFAULT_PACKAGE_COVERS: PackageCovers = {};
 
 export const DEFAULT_APP_SETTINGS: AppSettings = {
-  siteName: "3M Tours & Travels ERP",
+  siteName: "BGD26 Tours & Travels ERP",
   tagline: "Travel operations, without the spreadsheets.",
-  legalName: "3M Tours & Travels Ltd.",
+  legalName: "BGD26 Tours & Travels Ltd.",
   email: "hello@3mtnt.com",
   phone: "+8801859180732",
   address: "116, Feni Garden City, Feni, Bangladesh",
