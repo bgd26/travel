@@ -12,6 +12,7 @@ export function SiteFooter({ settings, lang = "bn" }: { settings: AppSettings; l
       links: [
         { label: t.navHolidayPackages, href: "/tours" },
         { label: t.flFlightsHotels, href: "/flights" },
+        { label: t.navTrack, href: "/track" },
         { label: t.navHajj, href: "/hajj-umrah" },
         { label: t.navVisaServices, href: "/visas" },
         { label: t.stepsEyebrow, href: "/policies#booking" },
