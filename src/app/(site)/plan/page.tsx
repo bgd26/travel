@@ -10,23 +10,23 @@ import { formatMoney } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Plan with AI",
   description:
-    "Describe the trip you want and 3M Tours & Travels pairs it with real holidays, flights, hotels, visa and Hajj & Umrah options — reviewed by a human specialist.",
+    "Describe the trip you want and BGD26 Tours & Travels pairs it with real holidays, flights, hotels, visa and Hajj & Umrah options — reviewed by a human specialist.",
 };
 
 const STEPS = [
   {
-    title: "Tell us the shape of the trip",
-    text: "Destination, month, travellers and budget. A sentence about what matters is enough.",
+    title: "ভ্রমণের ধরনটি বলুন",
+    text: "গন্তব্য, মাস, যাত্রী আর বাজেট। কী সবচেয়ে গুরুত্বপূর্ণ, এক বাক্যে বললেই যথেষ্ট।",
     icon: MessageSquare,
   },
   {
-    title: "We match live inventory",
-    text: "Your request is matched against the packages and services the desk can actually confirm today.",
+    title: "লাইভ অপশনের সঙ্গে মিলিয়ে দিই",
+    text: "আপনার অনুরোধ মেলানো হয় সেই প্যাকেজ আর সেবার সঙ্গে, যা ডেস্ক আজই সত্যিই নিশ্চিত করতে পারে।",
     icon: Wand2,
   },
   {
-    title: "A specialist checks it",
-    text: "A real planner reviews availability, visa timing and pacing before anything is sent back to you.",
+    title: "বিশেষজ্ঞ যাচাই করেন",
+    text: "কিছু পাঠানোর আগে একজন সত্যিকারের পরিকল্পনাকারী খালি সিট, ভিসার সময় আর ভ্রমণের গতি যাচাই করেন।",
     icon: BadgeCheck,
   },
 ];
@@ -45,9 +45,9 @@ export default async function PlanPage() {
         <div className="pointer-events-none absolute -bottom-32 left-1/3 h-96 w-96 rounded-full bg-cyan-300/20 blur-3xl" />
         <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <nav className="flex items-center gap-1.5 text-[10.5px] text-white/60" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-white">Home</Link>
+            <Link href="/" className="hover:text-white">হোম</Link>
             <span>/</span>
-            <span className="text-white/90">Plan with AI</span>
+            <span className="text-white/90">ভ্রমণ পরিকল্পনা</span>
           </nav>
           <div className="mt-4 grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-start">
             <div>
@@ -78,7 +78,7 @@ export default async function PlanPage() {
               </div>
 
               <p className="mt-5 text-[11px] text-white/60">
-                Holidays from {formatMoney(fromPrice, "BDT", 0)} per adult · reviewed by the Feni travel desk · no payment online
+                প্রাপ্তবয়স্ক প্রতি হলিডে {formatMoney(fromPrice, "BDT", 0)} থেকে · ফেনী ট্রাভেল ডেস্কের যাচাই করা · অনলাইনে কোনো পেমেন্ট নয়
               </p>
             </div>
 
@@ -93,18 +93,18 @@ export default async function PlanPage() {
         <div className="grid gap-4 md:grid-cols-3">
           {[
             {
-              title: "Honest about automation",
-              text: "The planner shortlists real packages; it does not invent prices, hotels or availability. Confirmation comes from the desk.",
+              title: "অটোমেশন নিয়ে সৎ কথা",
+              text: "প্ল্যানার সত্যিকারের প্যাকেজই বাছাই করে; দাম, হোটেল বা খালি সিট বানিয়ে বলে না। নিশ্চিতকরণ আসে ডেস্ক থেকে।",
               icon: Sparkles,
             },
             {
-              title: "One file, one owner",
-              text: "Your request becomes a CRM record with a reference. Replies come from the specialist assigned to it.",
+              title: "একটি ফাইল, একজন দায়িত্বে",
+              text: "আপনার অনুরোধ রেফারেন্সসহ একটি ফাইলে থাকে। উত্তর আসে সেই ফাইলের দায়িত্বে থাকা বিশেষজ্ঞের কাছ থেকে।",
               icon: BadgeCheck,
             },
             {
-              title: "Or browse on your own",
-              text: "Prefer to look first? Every holiday, hotel, visa and Hajj & Umrah package is public — no account needed.",
+              title: "অথবা নিজেই ঘুরে দেখুন",
+              text: "আগে দেখে নিতে চান? প্রতিটি হলিডে, হোটেল, ভিসা আর হজ্জ ও ওমরাহ প্যাকেজ সবার জন্য খোলা — অ্যাকাউন্ট লাগবে না।",
               icon: Compass,
             },
           ].map(({ title, text, icon: Icon }) => (
@@ -119,12 +119,12 @@ export default async function PlanPage() {
         </div>
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-primary/15 bg-primary/5 px-5 py-4">
-          <p className="text-[12px] text-slate-600">Want to talk it through instead?</p>
+          <p className="text-[12px] text-slate-600">বরং কথা বলে ঠিক করতে চান?</p>
           <Link
             href="/contact"
             className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-[11.5px] font-semibold text-white transition hover:bg-primary-strong"
           >
-            Contact the travel desk <ArrowRight className="h-3.5 w-3.5" />
+            ট্রাভেল ডেস্কে যোগাযোগ করুন <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
       </section>
