@@ -156,7 +156,7 @@ export default async function InvoiceDetailPage({ params }: { params: Promise<{ 
           <div className="flex flex-col gap-4 border-t border-line px-6 py-5 sm:flex-row sm:items-start sm:justify-between">
             <div className="max-w-xs space-y-2 text-[10.5px] leading-4 text-slate-500">
               <p className="font-semibold text-slate-600">Payment instructions</p>
-              <p>Bank transfer to 3M Tours & Travels Ltd., A/C 1042 5567 8901, City Bank, Banani branch. Reference the invoice number.</p>
+              <p>Bank transfer to BGD26 Tours & Travels Ltd., A/C 1042 5567 8901, City Bank, Banani branch. Reference the invoice number.</p>
               <p>{settings.tagline}</p>
               <div className="print:hidden">
                 <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
