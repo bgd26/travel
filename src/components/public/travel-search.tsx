@@ -200,7 +200,7 @@ export function TravelSearch({
             aria-selected={tab === key}
             onClick={() => setTab(key)}
             className={cn(
-              "inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-[11.5px] font-semibold transition",
+              "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[11px] font-semibold transition sm:px-3 sm:py-2 sm:text-[11.5px]",
               tab === key ? "bg-primary text-white shadow-sm" : "text-slate-600 hover:bg-slate-100 hover:text-ink",
             )}
           >
