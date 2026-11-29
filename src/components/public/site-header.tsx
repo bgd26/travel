@@ -6,6 +6,8 @@ import { usePathname } from "next/navigation";
 import { ArrowRight, Compass, Menu, MessageCircle, Phone, X } from "lucide-react";
 import { LanguageMenu } from "@/components/public/language-menu";
 import { ui, type Lang } from "@/lib/i18n";
+import { applyTitleOverrides } from "@/lib/editable-titles";
+import type { TitleOverrides } from "@/lib/types";
 import { toMediaDisplayUrl } from "@/lib/media-url";
 import { SITE_CITY_LINE, SITE_PHONE_DISPLAY, waLink } from "@/lib/site-facts";
 import { cn } from "@/lib/utils";
@@ -19,6 +21,7 @@ export function SiteHeader({
   phone = "",
   whatsapp = "",
   lang = "bn",
+  titles,
 }: {
   siteName?: string;
   signedIn?: boolean;
@@ -28,8 +31,9 @@ export function SiteHeader({
   phone?: string;
   whatsapp?: string;
   lang?: Lang;
+  titles?: TitleOverrides;
 }) {
-  const t = ui[lang];
+  const t = applyTitleOverrides(ui[lang], titles, lang);
   const LINKS = [
     { label: t.serviceFlightsTitle, href: "/flights" },
     { label: t.navHolidays, href: "/tours" },
