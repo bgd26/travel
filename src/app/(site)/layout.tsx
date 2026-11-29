@@ -80,17 +80,8 @@ export default async function PublicLayout({ children }: { children: React.React
         </>
       ) : null}
       {lang === "bn" ? (
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap"
-        />
-      ) : null}
-      {fontHref ? (
-        <>
-          <link rel="preconnect" href="https://fonts.googleapis.com" />
-          <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-          <link rel="stylesheet" href={fontHref} />
-        </>
+        // Self-hosted: a third-party stylesheet here blocked first render.
+        <link rel="stylesheet" href="/fonts/noto-sans-bengali.css" />
       ) : null}
 
       <DateStrip lang={lang} />
