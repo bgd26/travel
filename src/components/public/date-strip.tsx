@@ -1,6 +1,3 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import type { Lang } from "@/lib/i18n";
 
 const BN_MONTHS = [
@@ -40,7 +37,7 @@ function bengaliDate(y: number, m: number, d: number) {
   return { year: startYear - 593, month, day: diff + 1 };
 }
 
-function buildLines(lang: Lang, now: Date) {
+function buildLine(lang: Lang, now: Date) {
   const gregorian = new Intl.DateTimeFormat(lang === "bn" ? "bn-BD" : "en-GB", {
     timeZone: "Asia/Dhaka",
     weekday: "long",
@@ -66,57 +63,43 @@ function buildLines(lang: Lang, now: Date) {
   // The Intl era label is generic ("যুগ" in Bangla), so name the calendar explicitly.
   const hijri = `${hp("day")} ${hp("month")} ${hp("year")}${lang === "bn" ? " হিজরি" : " AH"}`;
 
-  return { gregorian, bengali, hijri };
+  return `${gregorian}  |  ${bengali}  |  ${hijri}  |`;
 }
 
 /**
  * Slim live date bar at the very top of every public page: today's date in
- * the English (Gregorian), Bangla (Bangabda) and Arabic (Hijri) calendars,
- * always on Bangladesh time, refreshed every minute.
+ * the Gregorian, Bangla (Bangabda) and Hijri calendars on Bangladesh time,
+ * scrolling right to left. Server-rendered (no client JavaScript at all) and
+ * built on the min-width:100% twin-track marquee pattern, so nothing on the
+ * phone can re-measure and collapse the strip after the page loads.
  */
 export function DateStrip({ lang }: { lang: Lang }) {
-  const [now, setNow] = useState(() => new Date());
+  const line = buildLine(lang, new Date());
 
-  useEffect(() => {
-    const id = setInterval(() => setNow(new Date()), 60_000);
-    return () => clearInterval(id);
-  }, []);
-
-  const { gregorian, bengali, hijri } = buildLines(lang, now);
-
-  // Plain inline content only — no flex inside the moving track. Nested flex
-  // with width:max-content collapses on mobile browsers once the Bengali
-  // webfont swaps in (~1-2s after load), clipping the strip to a few letters.
-  const sequence = (ariaHidden: boolean) => (
-    <span aria-hidden={ariaHidden || undefined}>
-      <span className="mx-3">{gregorian}</span>
-      <span className="opacity-40">|</span>
-      <span className="mx-3">{bengali}</span>
-      <span className="opacity-40">|</span>
-      <span className="mx-3">{hijri}</span>
-      <span className="opacity-40">|</span>
-    </span>
+  const track = (ariaHidden: boolean) => (
+    <div
+      aria-hidden={ariaHidden || undefined}
+      className="ds-track flex min-w-full shrink-0 items-center justify-around py-1.5"
+    >
+      {[0, 1, 2].map((i) => (
+        <span key={i} className="whitespace-nowrap px-2">
+          {line}
+        </span>
+      ))}
+    </div>
   );
 
   return (
     <div style={{ background: "var(--footer-bg)", color: "#ffffff" }} className="overflow-hidden">
       <style>{`
-        @keyframes date-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-        .date-marquee-track:hover, .date-marquee-track:active { animation-play-state: paused; }
-        @media (prefers-reduced-motion: reduce) { .date-marquee-track { animation: none !important; } }
+        @keyframes ds-scroll { to { transform: translateX(-100%); } }
+        .ds-track { animation: ds-scroll 45s linear infinite; }
+        .ds-wrap:hover .ds-track, .ds-wrap:active .ds-track { animation-play-state: paused; }
+        @media (prefers-reduced-motion: reduce) { .ds-track { animation: none; } }
       `}</style>
-      <div
-        className="date-marquee-track whitespace-nowrap py-1.5 text-[11px] font-medium sm:text-[11.5px]"
-        style={{ width: "max-content", animation: "date-marquee 58s linear infinite", willChange: "transform" }}
-      >
-        <span className="inline-block">
-          {sequence(false)}
-          {sequence(true)}
-        </span>
-        <span className="inline-block" aria-hidden="true">
-          {sequence(true)}
-          {sequence(true)}
-        </span>
+      <div className="ds-wrap flex text-[11px] font-medium sm:text-[11.5px]">
+        {track(false)}
+        {track(true)}
       </div>
     </div>
   );
