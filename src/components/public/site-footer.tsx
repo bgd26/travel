@@ -61,12 +61,12 @@ export function SiteFooter({ settings, lang = "bn" }: { settings: AppSettings; l
               )}
               <div>
                 <p className="text-[15px] font-bold tracking-tight text-white">{brandName}</p>
-                <p className="text-[9px] font-semibold uppercase tracking-[0.22em] text-slate-400">
+                <p className="text-[9px] font-semibold uppercase tracking-[0.22em] text-slate-300">
                   {appearance.brand.logoTagline || "Go further, plan lighter"}
                 </p>
               </div>
             </div>
-            <p className="mt-4 max-w-sm text-[12px] leading-6 text-slate-400">
+            <p className="mt-4 max-w-sm text-[12px] leading-6 text-slate-300">
               {settings.footerAbout}
             </p>
             <div className="mt-5 space-y-2 text-[12px]">
@@ -99,7 +99,7 @@ export function SiteFooter({ settings, lang = "bn" }: { settings: AppSettings; l
               <ul className="mt-3 space-y-2">
                 {column.links.map((link) => (
                   <li key={link.label}>
-                    <Link href={link.href} className="text-[12px] text-slate-400 transition hover:text-white">
+                    <Link href={link.href} className="text-[12px] text-slate-300 transition hover:text-white">
                       {link.label}
                     </Link>
                   </li>
