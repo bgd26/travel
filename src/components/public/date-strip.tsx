@@ -90,14 +90,35 @@ export function DateStrip({ lang }: { lang: Lang }) {
 
   const { gregorian, bengali, hijri } = buildLines(lang, now);
 
+  const sequence = (ariaHidden: boolean) => (
+    <span className="flex items-center" aria-hidden={ariaHidden || undefined}>
+      <span className="px-3">{gregorian}</span>
+      <span className="opacity-40">|</span>
+      <span className="px-3">{bengali}</span>
+      <span className="opacity-40">|</span>
+      <span className="px-3">{hijri}</span>
+      <span className="opacity-40">|</span>
+    </span>
+  );
+
   return (
-    <div style={{ background: "var(--footer-bg)", color: "#ffffff" }}>
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-center gap-y-1 px-4 py-2 text-center text-[12px] font-medium sm:flex-row sm:flex-wrap sm:gap-x-3 sm:gap-y-0.5 sm:py-1.5 sm:text-[11.5px] lg:px-8">
-        <span>{gregorian}</span>
-        <span aria-hidden="true" className="hidden opacity-40 sm:inline">|</span>
-        <span>{bengali}</span>
-        <span aria-hidden="true" className="hidden opacity-40 sm:inline">|</span>
-        <span>{hijri}</span>
+    <div style={{ background: "var(--footer-bg)", color: "#ffffff" }} className="overflow-hidden">
+      <style>{`
+        @keyframes date-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        @media (prefers-reduced-motion: reduce) { .date-marquee-track { animation: none !important; } }
+      `}</style>
+      <div
+        className="date-marquee-track flex w-max whitespace-nowrap py-1.5 text-[11.5px] font-medium"
+        style={{ animation: "date-marquee 32s linear infinite" }}
+      >
+        <span className="flex">
+          {sequence(false)}
+          {sequence(true)}
+        </span>
+        <span className="flex" aria-hidden="true">
+          {sequence(true)}
+          {sequence(true)}
+        </span>
       </div>
     </div>
   );
