@@ -54,9 +54,9 @@ export function TourCard({ tour, coverUrl, lang = "bn" }: { tour: Tour; coverUrl
         )}
         <div className="mt-3 flex items-end justify-between border-t border-slate-100 pt-3">
           <div>
-            <p className="text-[9.5px] uppercase tracking-wide text-slate-400">{t.fromAdult}</p>
+            <p className="text-[9.5px] uppercase tracking-wide text-slate-500">{t.fromAdult}</p>
             <p className="text-[16px] font-bold text-ink">{formatMoney(tour.adultPrice, "BDT", 0)}</p>
-            <p className="text-[9.5px] text-slate-400">{t.childRateLine}</p>
+            <p className="text-[9.5px] text-slate-500">{t.childRateLine}</p>
           </div>
           <a
             href={waLink(`Assalamu Alaikum! I want to ask about the holiday "${tour.title}" (${tour.destination}).`)}
