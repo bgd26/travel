@@ -78,7 +78,7 @@ export default async function PlanPage() {
               </div>
 
               <p className="mt-5 text-[11px] text-white/60">
-                প্রাপ্তবয়স্ক প্রতি হলিডে {formatMoney(fromPrice, "BDT", 0)} থেকে · ফেনী ট্রাভেল ডেস্কের যাচাই করা · অনলাইনে কোনো পেমেন্ট নয়
+                প্রাপ্তবয়স্ক প্রতি হলিডে {formatMoney(fromPrice, "BDT", 0)} থেকে · ফেনী ট্রাভেল ডেস্কের যাচাই করা · ওয়েবসাইটে পেমেন্ট গেটওয়ে নেই
               </p>
             </div>
 
