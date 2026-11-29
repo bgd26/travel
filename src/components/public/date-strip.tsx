@@ -105,11 +105,12 @@ export function DateStrip({ lang }: { lang: Lang }) {
     <div style={{ background: "var(--footer-bg)", color: "#ffffff" }} className="overflow-hidden">
       <style>{`
         @keyframes date-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        .date-marquee-track:hover, .date-marquee-track:active { animation-play-state: paused; }
         @media (prefers-reduced-motion: reduce) { .date-marquee-track { animation: none !important; } }
       `}</style>
       <div
-        className="date-marquee-track flex w-max whitespace-nowrap py-1.5 text-[11.5px] font-medium"
-        style={{ animation: "date-marquee 32s linear infinite" }}
+        className="date-marquee-track flex w-max whitespace-nowrap py-1.5 text-[11px] font-medium sm:text-[11.5px]"
+        style={{ animation: "date-marquee 58s linear infinite" }}
       >
         <span className="flex">
           {sequence(false)}
