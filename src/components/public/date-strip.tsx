@@ -63,8 +63,14 @@ function buildLines(lang: Lang, now: Date) {
     year: "numeric",
   }).formatToParts(now);
   const hp = (type: string) => hijriParts.find((part) => part.type === type)?.value ?? "";
+  // The month name in Arabic script as well — the transliteration alone is
+  // hard to read at small sizes, especially on mobile.
+  const arabicMonth = new Intl.DateTimeFormat("ar-u-ca-islamic", {
+    timeZone: "Asia/Dhaka",
+    month: "long",
+  }).format(now);
   // The Intl era label is generic ("যুগ" in Bangla), so name the calendar explicitly.
-  const hijri = `${hp("day")} ${hp("month")} ${hp("year")}${lang === "bn" ? " হিজরি" : " AH"}`;
+  const hijri = `${hp("day")} ${hp("month")} (${arabicMonth}) ${hp("year")}${lang === "bn" ? " হিজরি" : " AH"}`;
 
   return { gregorian, bengali, hijri };
 }
@@ -86,11 +92,11 @@ export function DateStrip({ lang }: { lang: Lang }) {
 
   return (
     <div style={{ background: "var(--footer-bg)", color: "#ffffff" }}>
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-3 gap-y-0.5 px-4 py-1.5 text-center text-[11px] font-medium sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl flex-col items-center justify-center gap-y-1 px-4 py-2 text-center text-[12px] font-medium sm:flex-row sm:flex-wrap sm:gap-x-3 sm:gap-y-0.5 sm:py-1.5 sm:text-[11.5px] lg:px-8">
         <span>{gregorian}</span>
-        <span aria-hidden="true" className="opacity-40">|</span>
+        <span aria-hidden="true" className="hidden opacity-40 sm:inline">|</span>
         <span>{bengali}</span>
-        <span aria-hidden="true" className="opacity-40">|</span>
+        <span aria-hidden="true" className="hidden opacity-40 sm:inline">|</span>
         <span>{hijri}</span>
       </div>
     </div>
