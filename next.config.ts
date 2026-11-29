@@ -16,6 +16,13 @@ const SINGULAR_ALIASES: { from: string; to: string }[] = [
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  images: {
+    // Serve right-sized WebP/AVIF variants of uploaded and built-in photos,
+    // and keep each optimized variant at the edge for a month.
+    formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 2592000,
+    remotePatterns: [{ protocol: "https", hostname: "**" }],
+  },
   experimental: {
     serverActions: {
       bodySizeLimit: "16mb",
