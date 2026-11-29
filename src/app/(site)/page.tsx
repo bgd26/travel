@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { applyTitleOverrides } from "@/lib/editable-titles";
 import {
   ArrowRight,
   BadgePercent,
@@ -29,7 +30,7 @@ import { cn, formatMoney, titleCase } from "@/lib/utils";
 
 export default async function HomePage() {
   const [db, lang] = await Promise.all([getPublicDatabase(), getLang()]);
-  const t = ui[lang];
+  const t = applyTitleOverrides(ui[lang], db.settings.appearance.titles, lang);
 
   const HERO_POINTS = [
     { icon: ShieldCheck, text: t.heroPointEnquiryOnly },
