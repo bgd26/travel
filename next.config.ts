@@ -21,6 +21,19 @@ const nextConfig: NextConfig = {
       bodySizeLimit: "16mb",
     },
   },
+  async headers() {
+    return [
+      {
+        // Built-in photos and the self-hosted font change only with a deploy.
+        source: "/media/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }],
+      },
+      {
+        source: "/fonts/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" }],
+      },
+    ];
+  },
   async redirects() {
     return SINGULAR_ALIASES.flatMap(({ from, to }) => [
       { source: `/${from}`, destination: `/${to}`, permanent: true },
