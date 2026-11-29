@@ -63,8 +63,8 @@ function buildLines(lang: Lang, now: Date) {
     year: "numeric",
   }).formatToParts(now);
   const hp = (type: string) => hijriParts.find((part) => part.type === type)?.value ?? "";
-  const era = hp("era");
-  const hijri = `${hp("day")} ${hp("month")} ${hp("year")}${era ? ` ${era}` : lang === "bn" ? " হিজরি" : " AH"}`;
+  // The Intl era label is generic ("যুগ" in Bangla), so name the calendar explicitly.
+  const hijri = `${hp("day")} ${hp("month")} ${hp("year")}${lang === "bn" ? " হিজরি" : " AH"}`;
 
   return { gregorian, bengali, hijri };
 }
