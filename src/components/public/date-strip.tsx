@@ -84,13 +84,16 @@ export function DateStrip({ lang }: { lang: Lang }) {
 
   const { gregorian, bengali, hijri } = buildLines(lang, now);
 
+  // Plain inline content only — no flex inside the moving track. Nested flex
+  // with width:max-content collapses on mobile browsers once the Bengali
+  // webfont swaps in (~1-2s after load), clipping the strip to a few letters.
   const sequence = (ariaHidden: boolean) => (
-    <span className="flex items-center" aria-hidden={ariaHidden || undefined}>
-      <span className="px-3">{gregorian}</span>
+    <span aria-hidden={ariaHidden || undefined}>
+      <span className="mx-3">{gregorian}</span>
       <span className="opacity-40">|</span>
-      <span className="px-3">{bengali}</span>
+      <span className="mx-3">{bengali}</span>
       <span className="opacity-40">|</span>
-      <span className="px-3">{hijri}</span>
+      <span className="mx-3">{hijri}</span>
       <span className="opacity-40">|</span>
     </span>
   );
@@ -103,14 +106,14 @@ export function DateStrip({ lang }: { lang: Lang }) {
         @media (prefers-reduced-motion: reduce) { .date-marquee-track { animation: none !important; } }
       `}</style>
       <div
-        className="date-marquee-track flex w-max whitespace-nowrap py-1.5 text-[11px] font-medium sm:text-[11.5px]"
-        style={{ animation: "date-marquee 58s linear infinite" }}
+        className="date-marquee-track whitespace-nowrap py-1.5 text-[11px] font-medium sm:text-[11.5px]"
+        style={{ width: "max-content", animation: "date-marquee 58s linear infinite", willChange: "transform" }}
       >
-        <span className="flex">
+        <span className="inline-block">
           {sequence(false)}
           {sequence(true)}
         </span>
-        <span className="flex" aria-hidden="true">
+        <span className="inline-block" aria-hidden="true">
           {sequence(true)}
           {sequence(true)}
         </span>
