@@ -58,7 +58,7 @@ const en = {
   from: "From",
 
   // Hero trust points
-  heroPointEnquiryOnly: "No online payment — enquiry only",
+  heroPointEnquiryOnly: "No payment gateway on this website — enquiry only",
   heroPointPricesBdt: "All prices in BDT (৳)",
   heroPointDeposit: "Book with a 30% deposit",
 
@@ -101,7 +101,7 @@ const en = {
   // Tour card
   seats: "seats",
   fromAdult: "From / adult",
-  childRateLine: "Child rate is 65% of the adult price",
+  childRateLine: "Child rate is 65% of the adult price.",
   viewTripDetails: "View trip details",
   holidayOne: "holiday",
   holidayMany: "holidays",
@@ -191,7 +191,7 @@ const en = {
   policyCancelPoints: [
     "Holiday packages: free cancellation up to 7 days before departure.",
     "Visas: refunds follow the embassy policy for that country.",
-    "Hajj & Umrah: milestone payments as set out in your written quote.",
+    "Hajj & Umrah: payments follow the 30% / 40% / 30% milestones in your written quote; cancellations and refunds are calculated against those same milestones.",
   ],
   policiesDepositNote:
     "Deposits and milestones by bKash, Nagad or bank transfer — every payment receipted in writing.",
@@ -501,7 +501,7 @@ const bn: UiDict = {
   from: "শুরু",
 
   // Hero trust points
-  heroPointEnquiryOnly: "অনলাইন পেমেন্ট নেই — শুধু জিজ্ঞাসা করুন",
+  heroPointEnquiryOnly: "ওয়েবসাইটে সরাসরি পেমেন্ট গেটওয়ে নেই — শুধু জিজ্ঞাসা করুন",
   heroPointPricesBdt: "সব দাম টাকায় (৳)",
   heroPointDeposit: "30% অগ্রিম দিয়ে বুক করুন",
 
@@ -544,7 +544,7 @@ const bn: UiDict = {
   // Tour card
   seats: "আসন",
   fromAdult: "শুরু · প্রতি প্রাপ্তবয়স্ক",
-  childRateLine: "শিশুদের ভাড়া প্রাপ্তবয়স্কদের দামের 65%",
+  childRateLine: "শিশুদের ভাড়া প্রাপ্তবয়স্কদের দামের 65%।",
   viewTripDetails: "ভ্রমণের বিস্তারিত দেখুন",
   holidayOne: "হলিডে",
   holidayMany: "হলিডে",
@@ -580,7 +580,7 @@ const bn: UiDict = {
   hajjSubtext2:
     "হজ্জ ও ওমরাহ ডেস্ক পুরো যাত্রাজুড়ে আপনার পরিবারের পাশে থাকে — ডকুমেন্ট, পেমেন্ট আর গ্রুপ ভ্রমণ সব এক ফাইলে সামলানো হয়।",
   durationOnEnquiry: "মেয়াদ জিজ্ঞাসা করে জানুন",
-  milestonesHeading: "হজ্জ ও ওমরাহর পেমেন্ট যেভাবে হয় — 30 / 40 / 30",
+  milestonesHeading: "হজ্জ ও ওমরাহের পেমেন্ট যেভাবে হয় — 30 / 40 / 30",
   milestone1: "খালি সিট নিশ্চিত হয়ে লিখিত কোট পাওয়ার পর, বুকিং পাকা করতে এই অগ্রিম।",
   milestone2: "আপনার ডকুমেন্ট, ভিসা আর গ্রুপ ফাইল প্রসেস হওয়ার সময় দ্বিতীয় ধাপ।",
   milestone3: "যাত্রার আগে শেষ বাকি — প্রতিটি পেমেন্টের লিখিত রসিদ দেওয়া হয়।",
@@ -633,7 +633,7 @@ const bn: UiDict = {
   policyCancelPoints: [
     "হলিডে প্যাকেজ: যাত্রার 7 দিন আগে পর্যন্ত ফ্রি বাতিল।",
     "ভিসা: রিফান্ড সংশ্লিষ্ট দেশের দূতাবাসের নীতি অনুযায়ী।",
-    "হজ্জ ও ওমরাহ: আপনার লিখিত কোটে দেওয়া ধাপ অনুযায়ী পেমেন্ট।",
+    "হজ্জ ও ওমরাহ: পেমেন্ট আপনার লিখিত কোটে দেওয়া 30% / 40% / 30% ধাপে হয়; বাতিল ও রিফান্ড ওই ধাপ অনুযায়ীই হিসাব হয়।",
   ],
   policiesDepositNote:
     "অগ্রিম ও ধাপের পেমেন্ট বিকাশ, নগদ বা ব্যাংক ট্রান্সফারে — প্রতিটি পেমেন্টের লিখিত রসিদ।",
@@ -703,7 +703,7 @@ const bn: UiDict = {
     },
     {
       q: "কত তাড়াতাড়ি উত্তর পাব?",
-      a: "বেশিরভাগ জিজ্ঞাসার প্রথম উত্তর এক কর্মদিবসের মধ্যে আসে। ভিসা ও হজ্জ ও ওমরাহর ফাইলের জন্য ডকুমেন্ট বুঝতে ছোট একটি কল লাগতে পারে।",
+      a: "বেশিরভাগ জিজ্ঞাসার প্রথম উত্তর এক কর্মদিবসের মধ্যে আসে। ভিসা ও হজ্জ ও ওমরাহের ফাইলের জন্য ডকুমেন্ট বুঝতে ছোট একটি কল লাগতে পারে।",
     },
     {
       q: "নির্দিষ্ট বাজেটে কাজ করা যায়?",
