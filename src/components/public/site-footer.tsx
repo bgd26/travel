@@ -53,9 +53,9 @@ export function SiteFooter({ settings, lang = "bn" }: { settings: AppSettings; l
             <div className="flex items-center gap-2.5">
               {appearance.brand.logoUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={toMediaDisplayUrl(appearance.brand.logoUrl)} alt={brandName} className="h-10 w-auto max-w-[170px] object-contain" />
+                <img src={toMediaDisplayUrl(appearance.brand.logoUrl)} alt={brandName} className="h-10 w-10 shrink-0 rounded-full object-cover ring-1 ring-white/25" />
               ) : (
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 text-white">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white">
                   {settings.logoText ? <span className="text-[11px] font-bold">{settings.logoText}</span> : <Compass className="h-5 w-5" />}
                 </span>
               )}
