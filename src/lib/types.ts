@@ -364,9 +364,12 @@ export interface PackageCoverSettings {
 /** Keyed by `<kind>:<packageId>`, for example `tour:tour_001`. */
 export type PackageCovers = Record<string, PackageCoverSettings>;
 
+export type TitleOverrides = Record<string, { bn?: string; en?: string }>;
+
 export interface SiteAppearance {
   brand: SiteBrand;
   colors: SiteColors;
+  titles: TitleOverrides;
   typography: SiteTypography;
   banner: SiteBanner;
   announcement: SiteAnnouncement;
