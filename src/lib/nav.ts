@@ -310,6 +310,7 @@ export const navigation: NavSection[] = [
         label: "Content Management",
         icon: FileText,
         items: [
+          { label: "Content & Theme", href: "/admin/content" },
           { label: "Website Editor", href: "/admin/homepage" },
           { label: "Pages", href: "/admin/pages" },
           { label: "Details Templates", href: "/admin/details-templates" },
