@@ -15,7 +15,7 @@ import type {
 } from "@/lib/types";
 
 export const DEFAULT_HOMEPAGE: HomepageContent = {
-  eyebrow: "One travel desk in Feni, Bangladesh",
+  eyebrow: "Feni's trusted travel partner, to the destination of your dreams",
   headline: "Travel that brings joy,",
   highlight: "Hajj & Umrah that bring peace.",
   subtitle:
@@ -27,7 +27,7 @@ export const DEFAULT_HOMEPAGE: HomepageContent = {
   galleryTitle: "Destination inspiration",
   gallerySubtitle:
     "A look at the destinations we plan most often — ask the travel desk for recent traveller photos from any itinerary.",
-  eyebrowBn: "বাংলাদেশের ফেনীতে একটি ট্রাভেল ডেস্ক",
+  eyebrowBn: "আপনার স্বপ্নের গন্তব্যে, ফেনীর বিশ্বস্ত ট্রাভেল পার্টনার",
   headlineBn: "ভ্রমণ হোক আনন্দের,",
   highlightBn: "হজ্জ-ওমরাহ হোক প্রশান্তির",
   subtitleBn:
