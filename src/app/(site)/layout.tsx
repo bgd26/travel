@@ -112,6 +112,7 @@ export default async function PublicLayout({ children }: { children: React.React
         phone={db.settings.phone}
         whatsapp={appearance.brand.whatsapp || undefined}
         lang={lang}
+        titles={appearance.titles}
       />
       <main>{children}</main>
       <SiteFooter settings={db.settings} lang={lang} />
