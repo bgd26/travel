@@ -123,7 +123,7 @@ export default async function HomePage() {
         {hasBanner ? (
           <>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={bannerImage} alt="" className="absolute inset-0 h-full w-full object-cover" />
+            <img src={bannerImage} alt="" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
             <div className="absolute inset-0" style={{ background: `rgba(15, 23, 42, ${Math.max(banner.overlay, 62) / 100})` }} />
           </>
         ) : (
