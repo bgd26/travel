@@ -113,6 +113,10 @@ export default async function HomePage() {
 
   return (
     <>
+      {hasBanner ? (
+        // Start the hero image download before anything else on the page.
+        <link rel="preload" as="image" href={bannerImage} fetchPriority="high" />
+      ) : null}
       {/* Hero + tabbed WhatsApp enquiry widget */}
       <section
         className={cn(
