@@ -22,7 +22,7 @@ const CONTENT_TYPES: Record<string, string> = {
 };
 
 /** Long-lived but replaceable: covers keep the same path when re-uploaded. */
-const CACHE_CONTROL = "public, max-age=60, s-maxage=300, stale-while-revalidate=86400";
+const CACHE_CONTROL = "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400";
 
 function contentTypeFor(name: string) {
   const extension = name.split(".").pop()?.toLowerCase() ?? "";
