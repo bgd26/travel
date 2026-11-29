@@ -74,6 +74,13 @@ export async function getSessionUser(): Promise<SessionUser | null> {
   const cached = verifySessionToken(store.get(SESSION_COOKIE)?.value);
   if (cached) return cached;
 
+  // Anonymous visitors carry no Supabase auth cookie either; asking the auth
+  // endpoint anyway would add a network round-trip to every public page view.
+  const hasSupabaseSession = store
+    .getAll()
+    .some((cookie) => cookie.name.startsWith("sb-") && cookie.name.includes("auth-token"));
+  if (!hasSupabaseSession) return null;
+
   if (isSupabaseConfigured()) {
     try {
       const supabase = await createSupabaseServerClient();
