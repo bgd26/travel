@@ -269,7 +269,7 @@ export default async function HomePage() {
             ].map((stat) => (
               <div key={stat.label} className="text-center">
                 <p className="text-[24px] font-bold leading-none text-ink">{stat.value}</p>
-                <p className="mt-1 text-[10px] font-medium uppercase tracking-wide text-slate-400">{stat.label}</p>
+                <p className="mt-1 text-[10px] font-medium uppercase tracking-wide text-slate-500">{stat.label}</p>
               </div>
             ))}
           </div>
