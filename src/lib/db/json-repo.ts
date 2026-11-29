@@ -52,6 +52,10 @@ export class JsonRepository implements Repository {
     return getDb();
   }
 
+  async getPublicSnapshot(): Promise<Database> {
+    return getDb();
+  }
+
   async getCustomers() {
     const db = await getDb();
     return [...db.customers].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
