@@ -63,14 +63,8 @@ function buildLines(lang: Lang, now: Date) {
     year: "numeric",
   }).formatToParts(now);
   const hp = (type: string) => hijriParts.find((part) => part.type === type)?.value ?? "";
-  // The month name in Arabic script as well — the transliteration alone is
-  // hard to read at small sizes, especially on mobile.
-  const arabicMonth = new Intl.DateTimeFormat("ar-u-ca-islamic", {
-    timeZone: "Asia/Dhaka",
-    month: "long",
-  }).format(now);
   // The Intl era label is generic ("যুগ" in Bangla), so name the calendar explicitly.
-  const hijri = `${hp("day")} ${hp("month")} (${arabicMonth}) ${hp("year")}${lang === "bn" ? " হিজরি" : " AH"}`;
+  const hijri = `${hp("day")} ${hp("month")} ${hp("year")}${lang === "bn" ? " হিজরি" : " AH"}`;
 
   return { gregorian, bengali, hijri };
 }
