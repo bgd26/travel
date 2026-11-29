@@ -62,6 +62,7 @@ export const DEFAULT_APPEARANCE: SiteAppearance = {
     linkedin: "",
     whatsapp: "",
   },
+  titles: {},
   colors: {
     primary: "#0b74de",
     accent: "#06b6d4",
@@ -243,6 +244,16 @@ export function normalizeAppearance(value: Partial<SiteAppearance> | null | unde
   const announcement = { ...DEFAULT_APPEARANCE.announcement, ...(source.announcement ?? {}) };
   const sections = { ...DEFAULT_APPEARANCE.sections, ...(source.sections ?? {}) };
   const seo = { ...DEFAULT_APPEARANCE.seo, ...(source.seo ?? {}) };
+  const titles: SiteAppearance["titles"] = {};
+  if (source.titles && typeof source.titles === "object") {
+    for (const [key, value] of Object.entries(source.titles)) {
+      if (!value || typeof value !== "object") continue;
+      const entry: { bn?: string; en?: string } = {};
+      if (typeof value.bn === "string" && value.bn.trim()) entry.bn = value.bn.trim().slice(0, 160);
+      if (typeof value.en === "string" && value.en.trim()) entry.en = value.en.trim().slice(0, 160);
+      if (entry.bn || entry.en) titles[key] = entry;
+    }
+  }
 
   return {
     brand: {
@@ -296,6 +307,7 @@ export function normalizeAppearance(value: Partial<SiteAppearance> | null | unde
       stats: bool(sections.stats, true),
       cta: bool(sections.cta, true),
     },
+    titles,
     seo: {
       title: String(seo.title ?? "").slice(0, 70),
       description: String(seo.description ?? "").slice(0, 180),
