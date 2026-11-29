@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { revalidateTag } from "next/cache";
 import { buildSeedData } from "@/lib/seed-data";
 import { normalizeSettings } from "@/lib/settings-defaults";
 import { createSupabaseAdminClient } from "@/lib/supabase/server";
@@ -130,6 +131,36 @@ export class SupabaseRepository implements Repository {
     return promise;
   }
 
+  /** Drop the cached public snapshot so storefront edits show at once. */
+  private bustPublicCache() {
+    try {
+      revalidateTag("public-db");
+    } catch {
+      // Outside a server-action context the tag simply expires on schedule.
+    }
+  }
+
+  /**
+   * The storefront only displays tours, hotels, visas, Hajj packages and
+   * settings. Loading just those — in a single parallel wave instead of the
+   * full 13-table snapshot — keeps public pages fast; private collections
+   * (customers, bookings, invoices…) are returned empty and never read there.
+   */
+  async getPublicSnapshot(): Promise<Database> {
+    const [tours, hotels, visas, hajjPackages, settings] = await Promise.all([
+      this.select<Tour>("tours"),
+      this.select<Hotel>("hotels"),
+      this.select<VisaPackage>("visa_packages"),
+      this.select<HajjPackage>("hajj_packages"),
+      this.getSettings(),
+    ]);
+    return {
+      tours, hotels, visas, hajjPackages, settings,
+      customers: [], bookings: [], invoices: [], leads: [],
+      tasks: [], activities: [], suppliers: [], agents: [],
+    };
+  }
+
   private async loadDatabase(): Promise<Database> {
     // Small waves keep the number of concurrent connections predictable while
     // still loading the whole snapshot quickly.
@@ -227,12 +258,14 @@ export class SupabaseRepository implements Repository {
     };
     const created = await this.insert<Tour>("tours", tour as unknown as Json);
     await this.log("Tour Created", "Tour Package", `${created.code} · ${created.title} published`);
+    this.bustPublicCache();
     return created;
   }
 
   async updateTour(id: string, input: Partial<Tour>) {
     const { data, error } = await this.client.from("tours").update(snakeize(input)).eq("id", id).select("*").maybeSingle();
     if (error) throw new Error(error.message);
+    this.bustPublicCache();
     return data ? (camelize(data) as Tour) : null;
   }
 
@@ -259,12 +292,14 @@ export class SupabaseRepository implements Repository {
     };
     const created = await this.insert<Hotel>("hotels", hotel as unknown as Json);
     await this.log("Hotel Created", "Hotel", `${hotel.name} added to hotel inventory`);
+    this.bustPublicCache();
     return created;
   }
 
   async updateHotel(id: string, input: Partial<Hotel>) {
     const { data, error } = await this.client.from("hotels").update(snakeize(input)).eq("id", id).select("*").maybeSingle();
     if (error) throw new Error(error.message);
+    this.bustPublicCache();
     return data ? (camelize(data) as Hotel) : null;
   }
 
@@ -286,12 +321,14 @@ export class SupabaseRepository implements Repository {
     };
     const created = await this.insert<VisaPackage>("visa_packages", visa as unknown as Json);
     await this.log("Visa Product Created", "Visa Processing", `${visa.country} · ${visa.visaType} added`);
+    this.bustPublicCache();
     return created;
   }
 
   async updateVisa(id: string, input: Partial<VisaPackage>) {
     const { data, error } = await this.client.from("visa_packages").update(snakeize(input)).eq("id", id).select("*").maybeSingle();
     if (error) throw new Error(error.message);
+    this.bustPublicCache();
     return data ? (camelize(data) as VisaPackage) : null;
   }
 
@@ -315,12 +352,14 @@ export class SupabaseRepository implements Repository {
     };
     const created = await this.insert<HajjPackage>("hajj_packages", pkg as unknown as Json);
     await this.log("Pilgrimage Package Created", "Hajj & Umrah", `${pkg.title} added to the pilgrimage catalogue`);
+    this.bustPublicCache();
     return created;
   }
 
   async updateHajjPackage(id: string, input: Partial<HajjPackage>) {
     const { data, error } = await this.client.from("hajj_packages").update(snakeize(input)).eq("id", id).select("*").maybeSingle();
     if (error) throw new Error(error.message);
+    this.bustPublicCache();
     return data ? (camelize(data) as HajjPackage) : null;
   }
 
@@ -575,6 +614,7 @@ export class SupabaseRepository implements Repository {
       appearance: { ...settings.appearance, pages, packageCovers, officeHours, footerAbout },
     } as unknown as Json);
     await this.log("Settings Updated", "Settings", "General business settings were updated");
+    this.bustPublicCache();
     return normalizeSettings(saved);
   }
 }
