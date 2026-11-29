@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
+import { DateStrip } from "@/components/public/date-strip";
 import { SiteHeader } from "@/components/public/site-header";
 import { SiteFooter } from "@/components/public/site-footer";
 import { SupportWidget } from "@/components/public/support-widget";
@@ -91,6 +92,8 @@ export default async function PublicLayout({ children }: { children: React.React
           <link rel="stylesheet" href={fontHref} />
         </>
       ) : null}
+
+      <DateStrip lang={lang} />
 
       {announcement.enabled && announcement.text ? (
         <div className="px-4 py-2 text-center text-[11.5px] font-medium" style={announcementStyle(announcement.tone)}>
