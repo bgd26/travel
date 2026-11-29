@@ -70,7 +70,7 @@ export function SiteHeader({
           )}
           <span className="leading-tight">
             <span className="block text-[15px] font-bold tracking-tight text-ink">{siteName}</span>
-            <span className="block text-[9px] font-semibold uppercase tracking-[0.22em] text-slate-400">{tagline?.trim() || SITE_CITY_LINE}</span>
+            <span className="block text-[9px] font-semibold uppercase tracking-[0.22em] text-slate-500">{tagline?.trim() || SITE_CITY_LINE}</span>
           </span>
         </Link>
 
