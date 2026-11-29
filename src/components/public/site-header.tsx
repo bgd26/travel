@@ -62,9 +62,9 @@ export function SiteHeader({
         <Link href="/" className="flex items-center gap-2.5" aria-label={`${siteName} home`}>
           {logoUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={toMediaDisplayUrl(logoUrl)} alt={siteName} className="h-10 w-auto max-w-[170px] object-contain" />
+            <img src={toMediaDisplayUrl(logoUrl)} alt={siteName} className="h-10 w-10 shrink-0 rounded-full object-cover ring-1 ring-slate-200" />
           ) : (
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-primary-strong text-white shadow-sm">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-primary to-primary-strong text-white shadow-sm">
               {logoText ? <span className="text-[11px] font-bold tracking-tight">{logoText}</span> : <Compass className="h-5 w-5" />}
             </span>
           )}
