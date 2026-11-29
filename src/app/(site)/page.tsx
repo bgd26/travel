@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { applyTitleOverrides } from "@/lib/editable-titles";
 import {
@@ -113,10 +114,6 @@ export default async function HomePage() {
 
   return (
     <>
-      {hasBanner ? (
-        // Start the hero image download before anything else on the page.
-        <link rel="preload" as="image" href={bannerImage} fetchPriority="high" />
-      ) : null}
       {/* Hero + tabbed WhatsApp enquiry widget */}
       <section
         className={cn(
@@ -127,7 +124,7 @@ export default async function HomePage() {
         {hasBanner ? (
           <>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={bannerImage} alt="" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
+            <Image src={bannerImage} alt="" fill priority sizes="100vw" className="object-cover" />
             <div className="absolute inset-0" style={{ background: `rgba(15, 23, 42, ${Math.max(banner.overlay, 62) / 100})` }} />
           </>
         ) : (
