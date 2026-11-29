@@ -20,6 +20,8 @@ import type {
 
 export interface Repository {
   getDatabase(): Promise<Database>;
+  /** Only the collections public pages display, in one parallel wave. */
+  getPublicSnapshot(): Promise<Database>;
 
   getCustomers(): Promise<Customer[]>;
   getCustomer(id: string): Promise<Customer | null>;
